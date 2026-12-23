@@ -1,8 +1,21 @@
 # osiris-rs
 
+[![Rust checks](https://github.com/Heramb04/osiris-rs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Heramb04/osiris-rs/actions/workflows/ci.yml)
+
 An independent Rust migration of [Osiris](https://github.com/simplifaisoul/osiris), starting with local resource supervision. The aim is to keep the map useful when video, feeds or model workers have to stop.
 
 **Early development.** This repository does not ship a working dashboard yet. Keep an existing installation separate. No hardware protection is installed by checking out this project.
+
+## Try the first component
+
+With stable Rust installed, replay a simulated overheat, cooldown and sensor loss. No GPU, API key or model download is needed. The crate has no third-party dependencies.
+
+```sh
+cargo run --locked --offline --quiet < fixtures/recovery.txt
+cargo test --locked --offline --all-targets
+```
+
+At second 13 the worker stops. At second 24 acknowledgement returns the supervisor to a disarmed state. A new start is denied until it is armed again. See [the trace format, policy and limitations](docs/supervisor.md).
 
 ## Migration order
 
