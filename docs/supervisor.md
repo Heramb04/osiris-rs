@@ -26,4 +26,4 @@ The fixture uses synthetic critical limits of 100, 100 and 105 °C. These are te
 
 ## Boundaries
 
-Time advances only when the caller supplies a tick. A frozen caller cannot detect its own failure. Production integration still needs a separate watchdog, freshness validation at the sensor source, stable device identity, suspend handling, memory limits, process-tree containment and a responsive manual stop. The direct child adapter expects a process with no descendants. A replay cannot establish safe operating limits for any machine.
+Time advances only when the caller supplies a tick. A frozen caller cannot detect its own failure. The optional [direct child guard](worker-guard.md) can cancel a worker when ticks stall. Production integration still needs source freshness checks, sleep notifications, hard memory limits, process-tree containment and a responsive manual stop. The direct child adapter expects a process with no descendants. A replay cannot establish safe operating limits for any machine.

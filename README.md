@@ -41,3 +41,7 @@ Each port starts with the previous implementation on fixed synthetic inputs. Kee
 ## Optional Linux diagnostics
 
 [Read-only AMD telemetry](docs/telemetry.md) can sample an explicitly selected, active device once. The default command still reads synthetic traces. This diagnostic never starts a GPU job.
+
+## Worker lifecycle
+
+The [Linux direct child guard](docs/worker-guard.md) checks RAM headroom before launch and can reap an owned child if the caller stops sending valid policy ticks. Model and desktop integration remain disabled.
