@@ -8,10 +8,11 @@ Keep entries in merge order. Preserve raw measurements under `bench/results`. Re
 | 2026-12-23 | [Camera operations, #5](https://github.com/Heramb04/osiris-rs/pull/5) | 16 tests and 80,000 matching synthetic rows. [Record 001](../bench/results/001/table.md) has the timings | Browser, map, camera decoding and inference excluded |
 | 2026-12-23 | [Read-only AMD sensor adapter, issue #4](https://github.com/Heramb04/osiris-rs/issues/4) | Six additional fixture tests. One explicit local sample produced three readings with limits. No private readings published | No automatic acceleration, continuous device polling or cooling certification |
 | 2026-12-23 | [Direct child guard, issue #7](https://github.com/Heramb04/osiris-rs/issues/7) | Ten Linux guard tests exercise admission, normal exit, fault cancellation, timeout and cleanup | One direct child only. No model or system configuration changes |
+| 2026-12-23 | [Linux process containment, issue #9](https://github.com/Heramb04/osiris-rs/issues/9) | Two parser tests and [three successful local service probes](../bench/results/002/README.md). All children were reaped | Limits checked by reading cgroup configuration. No stress testing or desktop integration |
 
 ## Next acceptance gates
 
-1. Design an opt-in process group boundary that still cleans up if the supervising process dies.
-2. Verify enforceable memory and CPU caps using synthetic workers before enabling any real models.
-3. Compare existing feed status rules on frozen replies before porting them. Retain empty, missing, stale and partial results separately.
-4. Keep the desktop unchanged until a low-load launcher and rollback drill have passed. Use synthetic media before any playback comparison.
+1. Capture a deterministic baseline for existing feed status rules before porting them. Compare empty, missing, stale, partial and recovered data.
+2. Check a low-load launch prototype with fixed, allowlisted service entry points and rollback. Verify that worker scope extends to descendants.
+3. Size application-specific CPU and memory budgets before considering model integration. Keep acceleration off pending a separate cooling review.
+4. Use synthetic video before any playback comparison. Measure total resource use for the same desktop scene when both versions can display it safely.

@@ -17,3 +17,5 @@ Manual stop, idle unload and dropping the owner wake and join the watchdog. Clea
 ## Repeatable checks
 
 Run `cargo test --offline --locked guard::tests -- --test-threads=1` on Linux. Tests launch short-lived sleeping or immediately exiting children only. They cover startup failures, low and malformed memory readings, timeouts, stale admission, explicit shutdown, completion, late restarts and lease expiry. The accelerated timeout fixture is for testing only.
+
+For an independent demonstration of descendant cleanup, see the [disposable Linux service probe](../bench/results/002/README.md). The guard itself still controls one direct child.

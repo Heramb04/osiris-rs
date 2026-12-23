@@ -1,0 +1,3 @@
+PASS memory=64MiB cpu=25% tasks=8 child_reaped=true elapsed_ms=35
+PASS memory=64MiB cpu=25% tasks=8 child_reaped=true elapsed_ms=31
+PASS memory=64MiB cpu=25% tasks=8 child_reaped=true elapsed_ms=29
