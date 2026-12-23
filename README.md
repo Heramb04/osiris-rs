@@ -26,7 +26,7 @@ At second 13 the worker stops. At second 24 acknowledgement returns the supervis
 5. Add typed app commands and optional voice and reasoning workers. Keep the microphone and model loading opt-in.
 6. Compare desktop shells and native rendering against the existing application before switching.
 
-See the [migration gates](docs/migration.md) and [contribution guide](CONTRIBUTING.md).
+See the [migration record](docs/progress.md), [migration gates](docs/migration.md) and [contribution guide](CONTRIBUTING.md).
 
 ## Origins and license
 
@@ -37,3 +37,7 @@ This independent project follows [simplifaisoul/osiris at 2197d83](https://githu
 [Camera catalogue benchmark](bench/README.md) · [First comparison](bench/results/001/table.md)
 
 Each port starts with the previous implementation on fixed synthetic inputs. Keep raw measurements and compare the outputs before interpreting the timings. The initial results measure catalogue operations only.
+
+## Optional Linux diagnostics
+
+[Read-only AMD telemetry](docs/telemetry.md) can sample an explicitly selected, active device once. The default command still reads synthetic traces. This diagnostic never starts a GPU job.
