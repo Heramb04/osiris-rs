@@ -6,6 +6,8 @@ An independent Rust migration of [Osiris](https://github.com/simplifaisoul/osiri
 
 **Early development.** This repository does not ship a working dashboard yet. Keep an existing installation separate. No hardware protection is installed by checking out this project.
 
+The [camera wall prototype](docs/camera-wall.md) preserves manual and assistant admission, spotlight layout and live summary behavior. [Record 009](bench/results/009/README.md) covers synthetic wall operations.
+
 ## Try the first component
 
 With stable Rust installed, replay a simulated overheat, cooldown and sensor loss. No GPU, API key or model download is needed. The crate has no third-party dependencies.

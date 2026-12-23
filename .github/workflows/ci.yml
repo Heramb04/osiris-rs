@@ -27,6 +27,11 @@ jobs:
         run: cargo test --locked --all-targets -- --test-threads=1
       - name: Replay shutdown and recovery
         run: cargo run --locked --quiet < fixtures/recovery.txt
+      - name: Build camera wall for the browser
+        run: |
+          rustup target add wasm32-unknown-unknown
+          rustfmt --check --edition 2024 web/wall/bindings.rs
+          web/wall/build.sh
       - name: Set up reference runtime
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -36,6 +41,8 @@ jobs:
         run: |
           cargo build --locked --release --example catalogue
           python3 bench/measure.py audit
+          node --test --test-concurrency=1 web/wall/*.test.mjs
+          python3 bench/wall.py audit bench/results/009
           python3 bench/report.py bench/results/001 | diff -u bench/results/001/table.md -
       - name: Check all feed states and messages against the recorded reference
         run: |
