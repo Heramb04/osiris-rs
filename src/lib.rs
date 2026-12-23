@@ -27,6 +27,7 @@ pub enum Fault {
     Hot,
     RapidRise,
     Suspend,
+    Watchdog,
     Manual,
 }
 
@@ -50,6 +51,18 @@ pub enum Refusal {
 /// Dropping an owned worker must cancel and reap its work. An implementation
 /// wrapping a process tree must contain its descendants as well.
 pub trait Worker {
+    /// Return true when a direct child exited on its own.
+    fn finished(&mut self) -> std::io::Result<bool> {
+        Ok(false)
+    }
+    /// A policy tick, never a user activity event, may renew this deadline.
+    fn heartbeat(&mut self) -> bool {
+        true
+    }
+    /// Preserve timeout state even if a caller requests an unload before the next tick.
+    fn expired(&self) -> bool {
+        false
+    }
     fn cancel(&mut self) -> std::io::Result<()>;
 }
 
@@ -92,6 +105,7 @@ struct Slot<W> {
 pub struct Supervisor<W: Worker> {
     last: Option<(u64, Sample)>,
     clock: Option<u64>,
+    sampled_at: Option<std::time::Instant>,
     cool_since: Option<u64>,
     mode: Mode,
     slot: Option<Slot<W>>,
@@ -102,6 +116,7 @@ impl<W: Worker> Default for Supervisor<W> {
         Self {
             last: None,
             clock: None,
+            sampled_at: None,
             cool_since: None,
             mode: Mode::Disarmed,
             slot: None,
@@ -124,6 +139,10 @@ impl<W: Worker> Supervisor<W> {
                 self.cool_since = None;
                 return Err(e);
             }
+            if slot.worker.expired() && !matches!(self.mode, Mode::Locked(_)) {
+                self.mode = Mode::Locked(Fault::Watchdog);
+                self.cool_since = None;
+            }
             self.slot = None;
         }
         Ok(())
@@ -135,6 +154,7 @@ impl<W: Worker> Supervisor<W> {
         }
         self.cool_since = None;
         self.last = None;
+        self.sampled_at = None;
         self.unload()
     }
     pub fn suspend(&mut self) -> std::io::Result<()> {
@@ -185,6 +205,7 @@ impl<W: Worker> Supervisor<W> {
             }
         }
         self.last = Some((now, sample));
+        self.sampled_at = Some(std::time::Instant::now());
         if margin >= RECOVERY_MARGIN {
             self.cool_since.get_or_insert(now);
         } else {
@@ -200,12 +221,24 @@ impl<W: Worker> Supervisor<W> {
         if self.mode == Mode::Warning && self.cooled() {
             self.mode = Mode::Disarmed;
         }
-        if self
-            .slot
-            .as_ref()
-            .is_some_and(|s| now - s.last_activity >= IDLE_SECONDS)
-        {
-            self.unload()?;
+        if let Some(slot) = &mut self.slot {
+            if slot.worker.expired() {
+                return self.trip(Fault::Watchdog);
+            }
+            match slot.worker.finished() {
+                Ok(true) => return self.unload(),
+                Err(err) => {
+                    self.trip(Fault::Watchdog)?;
+                    return Err(err);
+                }
+                Ok(false) => {}
+            }
+            if now - slot.last_activity >= IDLE_SECONDS {
+                return self.unload();
+            }
+            if !slot.worker.heartbeat() {
+                return self.trip(Fault::Watchdog);
+            }
         }
         Ok(())
     }
@@ -258,6 +291,9 @@ impl<W: Worker> Supervisor<W> {
             return Err(Refusal::NotReady);
         }
         let slot = self.slot.as_mut().ok_or(Refusal::NotReady)?;
+        if slot.worker.expired() {
+            return Err(Refusal::NotReady);
+        }
         slot.last_activity = now;
         Ok(())
     }
@@ -271,3 +307,6 @@ impl<W: Worker> Drop for Supervisor<W> {
 pub mod catalogue;
 #[cfg(target_os = "linux")]
 pub mod telemetry;
+
+#[cfg(target_os = "linux")]
+pub mod guard;
