@@ -37,3 +37,7 @@ jobs:
           cargo build --locked --release --example catalogue
           python3 bench/measure.py audit
           python3 bench/report.py bench/results/001 | diff -u bench/results/001/table.md -
+      - name: Check all feed states and messages against the recorded reference
+        run: |
+          cargo build --locked --release --example feeds
+          python3 bench/feeds.py audit bench/results/003

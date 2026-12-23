@@ -1,0 +1,18 @@
+{
+  "cases": 58,
+  "repetitions": 100,
+  "trials": 5,
+  "warmups": 3,
+  "iterations": 10,
+  "fixture": "b4443b35363ec6a670036086b6db9a36639363b4e23469dfebe5c88f48b0f7da",
+  "wrapper": "d17ab34a6c5c58d28dabac6d56beeca34b9a3c1aed853e3fc35535c184ff9b88",
+  "expected": "c7e93aba4c30755af336c03dc5bc2a470080a334c52b00e6d6f30467cc75b3a8",
+  "started_utc": "2026-12-23T13:28:59+00:00",
+  "platform": "Linux x86_64",
+  "sources": {
+    "bench/feeds.mjs": "ec70100619317b39496ba9396f0c817bfe4c042cf20526edbd3628630f486753",
+    "bench/reference/feed-health.ts": "e2b840f5a6e3c72aced0a100930186f0d36385dc09589a483ed0dae9ce8f4b09"
+  },
+  "runtime": "v24.24.0",
+  "signature": 145000
+}
