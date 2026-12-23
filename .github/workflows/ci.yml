@@ -19,6 +19,10 @@ jobs:
           persist-credentials: false
       - name: Toolchain
         run: rustc --version && cargo --version
+      - name: Fetch locked Rust dependencies
+        run: cargo fetch --locked
+        env:
+          CARGO_NET_OFFLINE: "false"
       - name: Formatting
         run: cargo fmt --all -- --check
       - name: Lint
@@ -41,3 +45,7 @@ jobs:
         run: |
           cargo build --locked --release --example feeds
           python3 bench/feeds.py audit bench/results/003
+      - name: Compare the complete HTTP health lifecycle with the original
+        run: |
+          cargo build --locked --release --bin osiris-health
+          python3 bench/route.py audit bench/results/004

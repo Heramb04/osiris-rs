@@ -8,7 +8,7 @@ An independent Rust migration of [Osiris](https://github.com/simplifaisoul/osiri
 
 ## Try the first component
 
-With stable Rust installed, replay a simulated overheat, cooldown and sensor loss. No GPU, API key or model download is needed. The crate has no third-party dependencies.
+With stable Rust installed, replay a simulated overheat, cooldown and sensor loss. No GPU, API key or model download is needed. Run `cargo fetch --locked` once to cache the JSON dependencies before the offline checks.
 
 ```sh
 cargo run --locked --offline --quiet < fixtures/recovery.txt
