@@ -2,6 +2,8 @@
 
 Measure the reference before implementing a replacement. A result applies only to the workload, versions and conditions that produced it. Keep old records intact and use a fresh numbered directory for a new run.
 
+[Video tracking record 007](results/007/README.md) compares the installed TypeScript tracker and five watch scenarios against Rust. It also describes the separate continuous playback test.
+
 ## Reference provenance
 
 - `reference/geo.ts` contains the first 34 lines of [the original Osiris geodesic module](https://github.com/simplifaisoul/osiris/blob/2197d83afcc6b02115cd44f2d49ae62066592d68/src/lib/geo.ts). The [upstream MIT license](../docs/UPSTREAM-LICENSE) applies.
@@ -56,3 +58,18 @@ Use the same approach for feed classification, catalogue loading, and later an i
 [Feed status record](results/003/README.md) compares 58 synthetic responses covering 17 sources and records the cost of the two classifier interfaces. The pre-migration TypeScript receives reply objects. Rust receives normalized fields. No provider was polled.
 
 For either benchmark, replace the example output directory with the next unused number. Do not rewrite a previous result. Record the reference commit separately before implementing changes. Keep raw measurements, test results, missing measurements and any differences in input representation together.
+
+## 004 and 005 · HTTP health reports
+
+[Initial bridge](results/004/README.md) and [batching](results/005/README.md) measure the complete local request and response using fixed, synthetic feed replies. Use Node 24 and Python 3. Create an empty result directory, run the original first and commit that record before editing the candidate.
+
+```sh
+mkdir bench/results/new
+python3 bench/route.py original bench/results/new
+cargo build --locked --release --bin osiris-health
+python3 bench/route.py rust bench/results/new
+python3 bench/route.py audit bench/results/005
+node --test compat/health.test.mjs
+```
+
+[Record 006](results/006/README.md) measures three launches per implementation on the standalone server and checks fallback after worker loss.

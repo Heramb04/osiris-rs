@@ -307,9 +307,13 @@ impl<W: Worker> Drop for Supervisor<W> {
 pub mod map;
 
 pub mod catalogue;
+pub mod live;
+pub mod video;
+
 #[cfg(target_os = "linux")]
 pub mod telemetry;
 
 #[cfg(target_os = "linux")]
 pub mod guard;
 pub mod health;
+pub mod service;
