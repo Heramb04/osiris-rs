@@ -1,0 +1,28 @@
+{
+  "rows": 80000,
+  "trials": 7,
+  "warmups": 5,
+  "samples": 20,
+  "fixture_sha256": "a6d38c34cbe02d7540a61721a2ccfee9d49f16dba05e2d8fdee4896de9d04038",
+  "harness_sha256": "8753b08adadf5dea549feceba4c66ce92c9af3eb2f45fd29e5b512931d012ead",
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.14.10",
+  "started_utc": "2026-12-23T13:15:40+00:00",
+  "runtime": "v24.24.0",
+  "signature": [
+    13312,
+    13369,
+    6631,
+    33394,
+    13294,
+    26681,
+    1070511118,
+    802295926
+  ],
+  "sources": {
+    "bench/reference.mjs": "5bf00ec5e036d380af39b439194f868fc2d49c431b8c69b43e5c92c266898a60",
+    "bench/reference/camera-formats.ts": "f21f8586c2478474286dd84a519aad84cdb829130c3afb5de687b1685a98efdf",
+    "bench/reference/geo.ts": "f1ee5d0f8474601de99e1a830c900e6e44ae30d8871edc4b6d55002969706ec4"
+  }
+}
