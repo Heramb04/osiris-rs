@@ -37,6 +37,13 @@ jobs:
           cargo build --locked --release --example catalogue
           python3 bench/measure.py audit
           python3 bench/report.py bench/results/001 | diff -u bench/results/001/table.md -
+      - name: Build and replay map controls and camera previews
+        run: |
+          rustup target add wasm32-unknown-unknown
+          rustfmt --check --edition 2024 web/bindings.rs
+          web/build.sh
+          node --test --test-isolation=none web/map.test.mjs
+          python3 bench/map.py audit bench/results/008
       - name: Check all feed states and messages against the recorded reference
         run: |
           cargo build --locked --release --example feeds

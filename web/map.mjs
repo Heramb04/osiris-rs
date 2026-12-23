@@ -84,7 +84,7 @@ export function createEngine(bytes,original,warn=console.warn){
   }
   let selecting=false;
   function selectPreviews(map,active,prev){
-    if(!map||!active||map.getZoom()<w.minimum_zoom())return prev.length?[]:prev;
+    if(!map||!active||map.getZoom()<w.minimum_zoom())return prev?.length===0?prev:[];
     if(selecting)return original.selectPreviews(map,active,prev);
     let features;
     try{features=map.queryRenderedFeatures({layers:['cctv-dots']})}catch{return prev}
@@ -112,7 +112,7 @@ export function createEngine(bytes,original,warn=console.warn){
         const k=w.picked(i);
         out.push(camera(features[k],media[k]));
       }
-      return out.length===prev.length&&prev.every((c,i)=>out[i].id===c.id)?prev:out;
+      return out.length===prev?.length&&prev.every((c,i)=>out[i].id===c.id)?prev:out;
     }catch(e){
       if(!(e instanceof WebAssembly.RuntimeError))throw e;
       warn('Map preview calculation failed. Using the installed selector.');
