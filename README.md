@@ -38,6 +38,10 @@ This independent project follows [simplifaisoul/osiris at 2197d83](https://githu
 
 Each port starts with the previous implementation on fixed synthetic inputs. Keep raw measurements and compare the outputs before interpreting the timings. The initial results measure catalogue operations only.
 
+## Video analysis
+
+[Camera playback and tracking](docs/video.md) covers snapshots, timed watches and an experimental continuous overlay controller. [Record 007](bench/results/007/README.md) compares per-frame counts and timing with the original TypeScript. The desktop still runs its existing player.
+
 ## Optional Linux diagnostics
 
 [Read-only AMD telemetry](docs/telemetry.md) can sample an explicitly selected, active device once. The default command still reads synthetic traces. This diagnostic never starts a GPU job.

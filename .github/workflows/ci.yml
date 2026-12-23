@@ -36,6 +36,10 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - name: Compare camera tracking and watch timing with the installed TypeScript
+        run: |
+          cargo build --locked --release --example video
+          python3 bench/video.py audit bench/results/007
       - name: Compare all synthetic rows with the frozen TypeScript functions
         run: |
           cargo build --locked --release --example catalogue

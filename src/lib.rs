@@ -305,6 +305,9 @@ impl<W: Worker> Drop for Supervisor<W> {
 }
 
 pub mod catalogue;
+pub mod live;
+pub mod video;
+
 #[cfg(target_os = "linux")]
 pub mod telemetry;
 
