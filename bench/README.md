@@ -13,7 +13,7 @@ Measure the reference before implementing a replacement. A result applies only t
 Use Linux, Python 3.10+, Node 24 with built-in TypeScript support, and stable Rust. Set NODE if the executable is outside PATH. From the repository root, record the baseline first.
 
 ```sh
-nice -n 15 python3 bench/measure.py original --output bench/results/002
+nice -n 15 python3 bench/measure.py original --output bench/results/003
 ```
 
 Each trial is a new, sequential, low-priority process. Each gets the same generated file and five warm-up passes before twenty measured passes. The default is seven trials. The generator uses integer arithmetic, a fixed seed and a mix of twelve format and URL-presence combinations. No camera addresses or real observations are used. Distances are computed from a fixed point in Tokyo. This mix tests edge cases, not the frequency of formats in any real catalogue.
@@ -27,8 +27,8 @@ Build the optimized example after the reference, then verify every row before ac
 ```sh
 cargo build --offline --locked --release --example catalogue
 nice -n 15 python3 bench/measure.py audit
-nice -n 15 python3 bench/measure.py rust --output bench/results/002
-python3 bench/report.py bench/results/002 > bench/results/002/table.md
+nice -n 15 python3 bench/measure.py rust --output bench/results/003
+python3 bench/report.py bench/results/003 > bench/results/003/table.md
 ```
 
 For the recorded Linux run, use the same host, priority and inputs for both processes. Run little else concurrently. Record unusual conditions. Keep timing comparisons out of CI pass/fail criteria. Use CI to enforce compatibility and reproducible summaries.
@@ -46,3 +46,7 @@ The table uses medians across the 140 post-warm-up samples, except p95, which us
 ## Next records
 
 Use the same approach for feed classification, catalogue loading, and later an identical recorded video clip. For components with no predecessor, including the thermal adapter, record functional checks and overhead without inventing a speedup. Keep actual traces, camera URLs and device details private. The final desktop comparison must include startup, idle and active CPU, total process-tree memory, frame delivery and dropped frames. It requires a separate hardware safety review before running.
+
+## 002 · Process isolation
+
+[Disposable Linux service](results/002/README.md) verifies actual cgroup settings and cleanup on parent exit. This is a capability check with no corresponding TypeScript baseline. The reported time belongs only to the probe.
