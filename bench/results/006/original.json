@@ -1,0 +1,244 @@
+{
+  "inputs": {
+    "build": "4489fb4b4ba25aa8c93a7e3f0e91d62b788793d17a1a2f1add3333f199e6df02",
+    "routes": "1a09e7a92c1f71d4e76b6f0d32c84db5baed6c6b1ed9445c2443a8502e148b6d",
+    "preload": "e0295ab6ff4c20c811f410034849db6fb38733eb5771345036f1c88c0c5499c6",
+    "script": "52e201cf217fd2d28f5da944b4e6152244844a84e2dff91fc9821bb58b0507f7",
+    "node": "v24.24.0"
+  },
+  "utc": "2026-12-23T13:48:57+00:00",
+  "runs": [
+    {
+      "ready_ms": 456.94394100019053,
+      "node_rss_kib": 141040,
+      "worker_rss_kib": 0,
+      "cache_ms": [
+        1.1851760000354261,
+        1.274684000236448,
+        1.242904999799066,
+        1.0960390000036568,
+        1.1085619998993934,
+        1.1732640000445826,
+        1.0228310002275975,
+        1.1114080002698756,
+        1.1851160002152028,
+        1.1434180000833294,
+        1.0489400001461036,
+        1.0570549998192291,
+        1.020096000047488,
+        1.052275999882113,
+        1.1758490004467603,
+        1.1005070000464912,
+        1.2617499996849801,
+        1.185217000056582,
+        1.1947940001846291,
+        1.236051999967458,
+        1.3622989999930724,
+        1.3043100002505525,
+        1.2951430003340647,
+        1.4644209995822166,
+        1.2410310000632307,
+        1.3687010000467126,
+        1.1710799999491428,
+        1.0956679998344043,
+        1.1132909999105323,
+        1.0726249997787818
+      ]
+    },
+    {
+      "ready_ms": 518.3973090001928,
+      "node_rss_kib": 144488,
+      "worker_rss_kib": 0,
+      "cache_ms": [
+        1.8063229999825126,
+        1.7630610000196612,
+        1.6683940002621966,
+        1.4611850001529092,
+        1.5979609997884836,
+        1.5224090002448065,
+        1.3338250000742846,
+        1.3573000001088076,
+        1.4239850002013554,
+        1.4191049999681127,
+        1.3811240000904945,
+        1.3752129998465534,
+        1.3245180002741108,
+        1.3626999998450628,
+        1.4215299997886177,
+        1.3301279996085213,
+        5.555044000175258,
+        1.7430039997634594,
+        1.7460999997638282,
+        1.447810000172467,
+        1.8262500002492743,
+        12.854424999659386,
+        1.2575920000017504,
+        1.0744779997367004,
+        0.9772149996933877,
+        1.0189230001742544,
+        0.9673770000517834,
+        1.2833509999836679,
+        1.06002200027433,
+        0.9750320000421198
+      ]
+    },
+    {
+      "ready_ms": 525.7194020000497,
+      "node_rss_kib": 145200,
+      "worker_rss_kib": 0,
+      "cache_ms": [
+        1.3915839999754098,
+        1.3558159998865449,
+        1.3254099999358004,
+        1.2304809997658595,
+        1.3769560000582715,
+        1.4167710000947409,
+        1.1608309996518074,
+        1.1617019999903277,
+        1.166309999916848,
+        1.1797870001828414,
+        1.3326729999789677,
+        1.452267999866308,
+        1.389500000186672,
+        1.2382159998196585,
+        1.2273349998395133,
+        1.2992500001018925,
+        5.4369720000977395,
+        1.590748000126041,
+        1.5802879997863784,
+        1.3556170001720602,
+        1.5381789999082685,
+        1.584815999649436,
+        5.035547999796108,
+        1.1790039998231805,
+        1.0339919999751146,
+        1.0690579997572058,
+        1.0163590000047407,
+        1.0063800000352785,
+        1.024273999973957,
+        0.9688390000519576
+      ]
+    }
+  ],
+  "contract": {
+    "health": {
+      "status": "serving",
+      "scope": "process",
+      "feed_health": "/api/health/feeds",
+      "checks_performed": "none",
+      "detail": "The application process is up and answering requests. Upstream feed availability is not checked by this endpoint — query the individual routes for that.",
+      "platform": "OSIRIS",
+      "version": "1.0.0",
+      "geocoder": {
+        "served": 0,
+        "fromCache": 0,
+        "sent": 0,
+        "refused": 0,
+        "failed": 0,
+        "cached": 0,
+        "active": 0,
+        "queued": 0,
+        "configured": false,
+        "shared": "https://osirisai.live/api/geosearch/shared"
+      }
+    },
+    "routes": 101,
+    "resources": {
+      "/": "965c868c4ccbd8b1968946f620e2bcf40f098bc106fe762f7c85e5fdeb2c6c3a",
+      "/favicon.svg": "428b6426c68f5713874fe877beea42ecc8736ea7c206bf271152bda9108673a7",
+      "/site.webmanifest": "7a9e07ce1f7386689917602ddc5a75750ad842e605ff764f67173529c181bf04",
+      "/dark-matter-style.json": "701ece3774e5339b35dff38da82118cfbd9c4a0e0e36d1d5f07b913b1a1780a7",
+      "/robots.txt": "967d205b0e05a72eccfee14d456203261db7552ea63ee990af3ca6f47cc9ba09"
+    },
+    "checks": [
+      {
+        "name": "Entity service",
+        "state": "ok",
+        "detail": "20 indexed entries"
+      },
+      {
+        "name": "News",
+        "state": "ok",
+        "detail": "1 records"
+      },
+      {
+        "name": "Weather alerts",
+        "state": "ok",
+        "detail": "1 records"
+      },
+      {
+        "name": "Earthquakes",
+        "state": "down",
+        "detail": "HTTP 502"
+      },
+      {
+        "name": "Aircraft",
+        "state": "partial",
+        "detail": "91 aircraft · limited coverage"
+      },
+      {
+        "name": "Satellites",
+        "state": "ok",
+        "detail": "1 records"
+      },
+      {
+        "name": "Wildfires",
+        "state": "ok",
+        "detail": "1 records"
+      },
+      {
+        "name": "Space weather",
+        "state": "ok",
+        "detail": "Kp 0"
+      },
+      {
+        "name": "Market quotes",
+        "state": "ok",
+        "detail": "32 records"
+      },
+      {
+        "name": "Global events",
+        "state": "ok",
+        "detail": "1 records"
+      },
+      {
+        "name": "Rain radar",
+        "state": "ok",
+        "detail": "1 records"
+      },
+      {
+        "name": "Air quality",
+        "state": "ok",
+        "detail": "1 records · Sensor.Community"
+      },
+      {
+        "name": "Ship positions",
+        "state": "off",
+        "detail": "Needs an AIS key · ports remain available"
+      },
+      {
+        "name": "Camera catalogue",
+        "state": "partial",
+        "detail": "91 entries · 1/2 regions · Missing: b"
+      },
+      {
+        "name": "Internet outages",
+        "state": "ok",
+        "detail": "0 records"
+      },
+      {
+        "name": "Conflict headlines",
+        "state": "ok",
+        "detail": "1 records"
+      },
+      {
+        "name": "Cloudflare Radar",
+        "state": "off",
+        "detail": "Needs a Radar API token"
+      }
+    ],
+    "HEAD": 200,
+    "OPTIONS": 204,
+    "POST": 405
+  }
+}
