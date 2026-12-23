@@ -1,0 +1,58 @@
+intel|ok|20,618 indexed entries
+intel|partial|Index unavailable or refresh failed
+intel|partial|Index unavailable or refresh failed
+news|ok|107 records
+news|partial|No records returned
+news|down|Unexpected response format
+news|down|Invalid reply
+news|down|The source reported an error
+news|stale|Showing an older response
+news|stale|Showing an older response
+news|ok|1 records
+news|stale|Showing an older response
+news|ok|1 records
+news|partial|Some providers did not respond
+weather|ok|0 records
+weather|ok|22 records
+weather|down|Unexpected response format
+earthquakes|ok|0 records
+earthquakes|ok|29 records
+earthquakes|down|The source reported an error
+flights|partial|No records returned
+flights|partial|99 aircraft · limited coverage
+flights|ok|100 records
+flights|ok|6,554 records
+flights|down|Unexpected response format
+satellites|ok|18,563 records
+satellites|down|Unexpected response format
+fires|partial|FIRMS unavailable · no verified wildfire data
+fires|partial|FIRMS unavailable · no verified wildfire data
+fires|partial|FIRMS unavailable · no verified wildfire data
+fires|ok|12 records
+space-weather|ok|Kp 0
+space-weather|ok|Kp 4.5
+space-weather|partial|Missing NOAA Kp reading
+space-weather|partial|Missing NOAA Kp reading
+markets|ok|33 records
+markets|down|Unexpected response format
+gdelt-events|ok|471 records
+gdelt-events|partial|No records returned
+rain|ok|13 records
+rain|partial|No records returned
+air-quality|ok|8,190 records · Sensor.Community
+air-quality|stale|Showing an older response
+maritime|ok|24 records
+maritime|partial|No records returned
+cctv|partial|77,762 entries · 2/4 regions · Missing: south, west
+cctv|ok|77,762 entries · 4/4 regions
+cctv|down|No camera catalogue
+cctv|down|No camera catalogue
+cctv|stale|Showing an older response
+radar|ok|0 records
+radar|down|IODA offline
+radar|ok|25 records
+conflicts|partial|Reference zones only · no headlines
+conflicts|ok|4 records
+conflicts|partial|No records returned
+cloudflare-radar|off|Needs a Radar API token
+cloudflare-radar|ok|Credentials configured only
