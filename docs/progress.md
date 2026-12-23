@@ -10,11 +10,11 @@ Keep entries in merge order. Preserve raw measurements under `bench/results`. Re
 | 2026-12-23 | [Direct child guard, issue #7](https://github.com/Heramb04/osiris-rs/issues/7) | Ten Linux guard tests exercise admission, normal exit, fault cancellation, timeout and cleanup | One direct child only. No model or system configuration changes |
 | 2026-12-23 | [Linux process containment, issue #9](https://github.com/Heramb04/osiris-rs/issues/9) | Two parser tests and [three successful local service probes](../bench/results/002/README.md). All children were reaped | Limits checked by reading cgroup configuration. No stress testing or desktop integration |
 | 2026-12-23 | [Feed status, issue #11](https://github.com/Heramb04/osiris-rs/issues/11) | 37 tests overall and [58 matched feed responses](../bench/results/003/README.md) across all 17 types | Typed observations only. No remote provider timing or desktop integration |
-| 2026-12-23 | [Health service, issue #13](https://github.com/Heramb04/osiris-rs/issues/13) | 40 Rust tests, three adapter tests and 13 matching lifecycle snapshots. [Initial timings](../bench/results/004/README.md) and [batched timings](../bench/results/005/README.md) | Synthetic HTTP only. Refresh overhead remains |
+| 2026-12-23 | [Health service, issue #13](https://github.com/Heramb04/osiris-rs/issues/13) | 40 Rust tests, seven adapter and routing tests and 13 matching lifecycle snapshots. [Initial timings](../bench/results/004/README.md) and [batched timings](../bench/results/005/README.md) | [Standalone evidence](../bench/results/006/README.md) confirms fallback. Refresh overhead remains |
 
 ## Next acceptance gates
 
-1. Exercise the bridge in a disposable copy of the existing server. Verify automatic fallback and audit which routes remain delegated.
+1. Continue the [compatibility ledger](compatibility.md) with fixture tests for each delegated feature. Confirm recovery across process restarts.
 2. Check a low-load launch prototype with fixed, allowlisted service entry points and rollback. Verify that worker scope extends to descendants.
 3. Size application-specific CPU and memory budgets before considering model integration. Keep acceleration off pending a separate cooling review.
 4. Use synthetic video before any playback comparison. Measure total resource use for the same desktop scene when both versions can display it safely.

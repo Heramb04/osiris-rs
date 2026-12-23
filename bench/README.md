@@ -69,3 +69,5 @@ python3 bench/route.py rust bench/results/new
 python3 bench/route.py audit bench/results/005
 node --test compat/health.test.mjs
 ```
+
+[Record 006](results/006/README.md) measures three launches per implementation on the standalone server and checks fallback after worker loss.
