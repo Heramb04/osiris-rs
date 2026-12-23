@@ -8,7 +8,7 @@ An independent Rust migration of [Osiris](https://github.com/simplifaisoul/osiri
 
 ## Try the first component
 
-With stable Rust installed, replay a simulated overheat, cooldown and sensor loss. No GPU, API key or model download is needed. The crate has no third-party dependencies.
+With stable Rust installed, replay a simulated overheat, cooldown and sensor loss. No GPU, API key or model download is needed. Run `cargo fetch --locked` once to cache the JSON dependencies before the offline checks.
 
 ```sh
 cargo run --locked --offline --quiet < fixtures/recovery.txt
@@ -53,3 +53,7 @@ The [Linux direct child guard](docs/worker-guard.md) checks RAM headroom before 
 ## Feed health
 
 The [feed classifier comparison](bench/results/003/README.md) checks status and detail strings across 17 feed types. The Rust library also tracks last-success timestamps and distinguishes repeated failures at one host from a broader outage. This is offline logic. The installed app still uses its existing network services.
+
+The [experimental health adapter](compat/health.mjs) keeps provider I/O in Node and sends bounded observations to a Rust subprocess. [HTTP comparisons](bench/results/005/README.md) cover cache expiry, partial progress, retry and recovery. The installed desktop remains unchanged.
+
+The [compatibility ledger](docs/compatibility.md) records the installed route inventory, opt-in standalone test and rollback. [Record 006](bench/results/006/README.md) includes memory samples and worker loss tests.

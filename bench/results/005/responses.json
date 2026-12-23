@@ -1,0 +1,1751 @@
+{
+  "calls": 169,
+  "peak": 3,
+  "out": {
+    "start": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "News",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Weather alerts",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Earthquakes",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Aircraft",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Satellites",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Wildfires",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Space weather",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Market quotes",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Global events",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Rain radar",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Air quality",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Ship positions",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Internet outages",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "waiting",
+          "detail": "Checking…",
+          "at": 0
+        }
+      ],
+      "hosts": [],
+      "running": true,
+      "next": 1800000300000,
+      "manualAt": 1800000060000,
+      "network": false,
+      "at": 1800000000000
+    },
+    "settled": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "ok",
+          "detail": "20,618 indexed entries",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "News",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Weather alerts",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Earthquakes",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Aircraft",
+          "state": "ok",
+          "detail": "6,554 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Satellites",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Wildfires",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Space weather",
+          "state": "ok",
+          "detail": "Kp 0",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Market quotes",
+          "state": "ok",
+          "detail": "33 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Global events",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Rain radar",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Air quality",
+          "state": "ok",
+          "detail": "1 records · Sensor.Community",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Ship positions",
+          "state": "off",
+          "detail": "Needs an AIS key · ports remain available",
+          "at": 1800000000000
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "ok",
+          "detail": "77,762 entries · 2/2 regions",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Internet outages",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800000000000
+        }
+      ],
+      "hosts": [],
+      "running": false,
+      "next": 1800000300000,
+      "manualAt": 1800000060000,
+      "network": false,
+      "at": 1800000000000
+    },
+    "throttled": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "ok",
+          "detail": "20,618 indexed entries",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "News",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Weather alerts",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Earthquakes",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Aircraft",
+          "state": "ok",
+          "detail": "6,554 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Satellites",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Wildfires",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Space weather",
+          "state": "ok",
+          "detail": "Kp 0",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Market quotes",
+          "state": "ok",
+          "detail": "33 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Global events",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Rain radar",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Air quality",
+          "state": "ok",
+          "detail": "1 records · Sensor.Community",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Ship positions",
+          "state": "off",
+          "detail": "Needs an AIS key · ports remain available",
+          "at": 1800000000000
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "ok",
+          "detail": "77,762 entries · 2/2 regions",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Internet outages",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000000000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800000000000
+        }
+      ],
+      "hosts": [],
+      "running": false,
+      "next": 1800000300000,
+      "manualAt": 1800000060000,
+      "network": false,
+      "at": 1800000059999
+    },
+    "partial": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "ok",
+          "detail": "20,618 indexed entries",
+          "at": 1800000060000,
+          "good": 1800000060000
+        },
+        {
+          "name": "News",
+          "state": "down",
+          "detail": "Request timed out",
+          "at": 1800000060000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Weather alerts",
+          "state": "partial",
+          "detail": "Some providers did not respond",
+          "at": 1800000060000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Earthquakes",
+          "state": "down",
+          "detail": "HTTP 500",
+          "at": 1800000060000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Aircraft",
+          "state": "partial",
+          "detail": "76 aircraft · limited coverage",
+          "at": 1800000060000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Satellites",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000060000,
+          "good": 1800000060000
+        },
+        {
+          "name": "Wildfires",
+          "state": "partial",
+          "detail": "FIRMS unavailable · no verified wildfire data",
+          "at": 1800000060000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Space weather",
+          "state": "partial",
+          "detail": "Missing NOAA Kp reading",
+          "at": 1800000060000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Market quotes",
+          "state": "ok",
+          "detail": "33 records",
+          "at": 1800000060000,
+          "good": 1800000060000
+        },
+        {
+          "name": "Global events",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000060000,
+          "good": 1800000060000
+        },
+        {
+          "name": "Rain radar",
+          "state": "down",
+          "detail": "Invalid JSON",
+          "at": 1800000060000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Air quality",
+          "state": "stale",
+          "detail": "Showing an older response",
+          "at": 1800000060000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Ship positions",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000060000,
+          "good": 1800000060000
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "partial",
+          "detail": "77,762 entries · 1/2 regions · Missing: south",
+          "at": 1800000060000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Internet outages",
+          "state": "down",
+          "detail": "Connection failed",
+          "at": 1800000060000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "partial",
+          "detail": "Reference zones only · no headlines",
+          "at": 1800000060000,
+          "good": 1800000000000
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800000060000
+        }
+      ],
+      "hosts": [
+        {
+          "name": "provider.example",
+          "state": "down",
+          "detail": "HTTP 403",
+          "at": 1800000060000,
+          "good": 1800000060000
+        }
+      ],
+      "running": false,
+      "next": 1800000360000,
+      "manualAt": 1800000120000,
+      "network": false,
+      "at": 1800000060000
+    },
+    "recovered": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "ok",
+          "detail": "20,618 indexed entries",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "News",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Weather alerts",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Earthquakes",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Aircraft",
+          "state": "ok",
+          "detail": "6,554 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Satellites",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Wildfires",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Space weather",
+          "state": "ok",
+          "detail": "Kp 0",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Market quotes",
+          "state": "ok",
+          "detail": "33 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Global events",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Rain radar",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Air quality",
+          "state": "ok",
+          "detail": "1 records · Sensor.Community",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Ship positions",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "ok",
+          "detail": "77,762 entries · 2/2 regions",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Internet outages",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800000360000
+        }
+      ],
+      "hosts": [
+        {
+          "name": "provider.example",
+          "state": "down",
+          "detail": "HTTP 403",
+          "at": 1800000060000,
+          "good": 1800000060000
+        }
+      ],
+      "running": false,
+      "next": 1800000660000,
+      "manualAt": 1800000420000,
+      "network": false,
+      "at": 1800000360000
+    },
+    "overdue": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "News",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Weather alerts",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Earthquakes",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Aircraft",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Satellites",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Wildfires",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Space weather",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Market quotes",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Global events",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Rain radar",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Air quality",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Ship positions",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Internet outages",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "stale",
+          "detail": "Check overdue",
+          "at": 1800000360000,
+          "good": 1800000360000
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800000360000
+        }
+      ],
+      "hosts": [],
+      "running": true,
+      "next": 1800001080001,
+      "manualAt": 1800000840001,
+      "network": false,
+      "at": 1800000780001
+    },
+    "network0": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "ok",
+          "detail": "20,618 indexed entries",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "News",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Weather alerts",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Earthquakes",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Aircraft",
+          "state": "ok",
+          "detail": "6,554 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Satellites",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Wildfires",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Space weather",
+          "state": "ok",
+          "detail": "Kp 0",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Market quotes",
+          "state": "ok",
+          "detail": "33 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Global events",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Rain radar",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Air quality",
+          "state": "ok",
+          "detail": "1 records · Sensor.Community",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Ship positions",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "ok",
+          "detail": "77,762 entries · 2/2 regions",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Internet outages",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001080001,
+          "good": 1800001080001
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800001080001
+        }
+      ],
+      "hosts": [
+        {
+          "name": "c.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001080001
+        },
+        {
+          "name": "b.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001080001
+        },
+        {
+          "name": "a.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001080001
+        }
+      ],
+      "running": false,
+      "next": 1800001095001,
+      "manualAt": 1800001140001,
+      "network": true,
+      "at": 1800001080001
+    },
+    "network1": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "ok",
+          "detail": "20,618 indexed entries",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "News",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Weather alerts",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Earthquakes",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Aircraft",
+          "state": "ok",
+          "detail": "6,554 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Satellites",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Wildfires",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Space weather",
+          "state": "ok",
+          "detail": "Kp 0",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Market quotes",
+          "state": "ok",
+          "detail": "33 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Global events",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Rain radar",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Air quality",
+          "state": "ok",
+          "detail": "1 records · Sensor.Community",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Ship positions",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "ok",
+          "detail": "77,762 entries · 2/2 regions",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Internet outages",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001095001,
+          "good": 1800001095001
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800001095001
+        }
+      ],
+      "hosts": [
+        {
+          "name": "c.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001095001
+        },
+        {
+          "name": "b.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001095001
+        },
+        {
+          "name": "a.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001095001
+        }
+      ],
+      "running": false,
+      "next": 1800001125001,
+      "manualAt": 1800001155001,
+      "network": true,
+      "at": 1800001095001
+    },
+    "network2": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "ok",
+          "detail": "20,618 indexed entries",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "News",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Weather alerts",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Earthquakes",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Aircraft",
+          "state": "ok",
+          "detail": "6,554 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Satellites",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Wildfires",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Space weather",
+          "state": "ok",
+          "detail": "Kp 0",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Market quotes",
+          "state": "ok",
+          "detail": "33 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Global events",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Rain radar",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Air quality",
+          "state": "ok",
+          "detail": "1 records · Sensor.Community",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Ship positions",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "ok",
+          "detail": "77,762 entries · 2/2 regions",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Internet outages",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001125001,
+          "good": 1800001125001
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800001125001
+        }
+      ],
+      "hosts": [
+        {
+          "name": "c.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001125001
+        },
+        {
+          "name": "b.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001125001
+        },
+        {
+          "name": "a.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001125001
+        }
+      ],
+      "running": false,
+      "next": 1800001185001,
+      "manualAt": 1800001185001,
+      "network": true,
+      "at": 1800001125001
+    },
+    "network3": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "ok",
+          "detail": "20,618 indexed entries",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "News",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Weather alerts",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Earthquakes",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Aircraft",
+          "state": "ok",
+          "detail": "6,554 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Satellites",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Wildfires",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Space weather",
+          "state": "ok",
+          "detail": "Kp 0",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Market quotes",
+          "state": "ok",
+          "detail": "33 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Global events",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Rain radar",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Air quality",
+          "state": "ok",
+          "detail": "1 records · Sensor.Community",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Ship positions",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "ok",
+          "detail": "77,762 entries · 2/2 regions",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Internet outages",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001185001,
+          "good": 1800001185001
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800001185001
+        }
+      ],
+      "hosts": [
+        {
+          "name": "c.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001185001
+        },
+        {
+          "name": "b.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001185001
+        },
+        {
+          "name": "a.example",
+          "state": "down",
+          "detail": "Temporary DNS lookup failure",
+          "at": 1800001185001
+        }
+      ],
+      "running": false,
+      "next": 1800001245001,
+      "manualAt": 1800001245001,
+      "network": true,
+      "at": 1800001185001
+    },
+    "network4": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "ok",
+          "detail": "20,618 indexed entries",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "News",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Weather alerts",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Earthquakes",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Aircraft",
+          "state": "ok",
+          "detail": "6,554 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Satellites",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Wildfires",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Space weather",
+          "state": "ok",
+          "detail": "Kp 0",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Market quotes",
+          "state": "ok",
+          "detail": "33 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Global events",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Rain radar",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Air quality",
+          "state": "ok",
+          "detail": "1 records · Sensor.Community",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Ship positions",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "ok",
+          "detail": "77,762 entries · 2/2 regions",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Internet outages",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001245001,
+          "good": 1800001245001
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800001245001
+        }
+      ],
+      "hosts": [],
+      "running": false,
+      "next": 1800001545001,
+      "manualAt": 1800001305001,
+      "network": false,
+      "at": 1800001245001
+    },
+    "beforeExpiry": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "ok",
+          "detail": "20,618 indexed entries",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "News",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Weather alerts",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Earthquakes",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Aircraft",
+          "state": "ok",
+          "detail": "6,554 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Satellites",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Wildfires",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Space weather",
+          "state": "ok",
+          "detail": "Kp 0",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Market quotes",
+          "state": "ok",
+          "detail": "33 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Global events",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Rain radar",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Air quality",
+          "state": "ok",
+          "detail": "1 records · Sensor.Community",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Ship positions",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "ok",
+          "detail": "77,762 entries · 2/2 regions",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Internet outages",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800001845000
+        }
+      ],
+      "hosts": [
+        {
+          "name": "edge.example",
+          "state": "down",
+          "detail": "HTTP 502",
+          "at": 1800001245001
+        }
+      ],
+      "running": false,
+      "next": 1800002145000,
+      "manualAt": 1800001905000,
+      "network": false,
+      "at": 1800001845000
+    },
+    "expired": {
+      "checks": [
+        {
+          "name": "Entity service",
+          "state": "ok",
+          "detail": "20,618 indexed entries",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "News",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Weather alerts",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Earthquakes",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Aircraft",
+          "state": "ok",
+          "detail": "6,554 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Satellites",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Wildfires",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Space weather",
+          "state": "ok",
+          "detail": "Kp 0",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Market quotes",
+          "state": "ok",
+          "detail": "33 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Global events",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Rain radar",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Air quality",
+          "state": "ok",
+          "detail": "1 records · Sensor.Community",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Ship positions",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Camera catalogue",
+          "state": "ok",
+          "detail": "77,762 entries · 2/2 regions",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Internet outages",
+          "state": "ok",
+          "detail": "0 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Conflict headlines",
+          "state": "ok",
+          "detail": "1 records",
+          "at": 1800001845000,
+          "good": 1800001845000
+        },
+        {
+          "name": "Cloudflare Radar",
+          "state": "off",
+          "detail": "Needs a Radar API token",
+          "at": 1800001845000
+        }
+      ],
+      "hosts": [],
+      "running": false,
+      "next": 1800002145000,
+      "manualAt": 1800001905000,
+      "network": false,
+      "at": 1800001845001
+    }
+  }
+}
