@@ -1,0 +1,20 @@
+# Second, edge C, junction C, memory C, command. All values are synthetic.
+0 60 67 65 start
+2 60 67 65 -
+4 60 67 65 -
+6 60 67 65 -
+8 60 67 65 -
+10 60 67 65 arm
+11 62 70 66 start
+12 64 74 67 activity
+13 66 86 70 -
+14 60 67 65 ack
+16 60 67 65 -
+18 60 67 65 -
+20 60 67 65 -
+22 60 67 65 -
+24 60 67 65 ack
+25 60 67 65 start
+26 60 67 65 arm
+27 60 67 65 start
+28 60 - 65 -
