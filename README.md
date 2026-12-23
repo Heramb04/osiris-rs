@@ -17,6 +17,10 @@ cargo test --locked --offline --all-targets
 
 At second 13 the worker stops. At second 24 acknowledgement returns the supervisor to a disarmed state. A new start is denied until it is armed again. See [the trace format, policy and limitations](docs/supervisor.md).
 
+## Browser map controls
+
+[Optional map integration](docs/map.md) stages a local WebAssembly selector and movement controls in a separate source copy. [Record 008](bench/results/008/README.md) compares it with the existing TypeScript on identical map fixtures.
+
 ## Migration order
 
 1. Exercise worker admission, shutdown and recovery with simulated sensor readings.
