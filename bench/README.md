@@ -2,6 +2,8 @@
 
 Measure the reference before implementing a replacement. A result applies only to the workload, versions and conditions that produced it. Keep old records intact and use a fresh numbered directory for a new run.
 
+[Video tracking record 007](results/007/README.md) compares the installed TypeScript tracker and five watch scenarios against Rust. It also describes the separate continuous playback test.
+
 ## Reference provenance
 
 - `reference/geo.ts` contains the first 34 lines of [the original Osiris geodesic module](https://github.com/simplifaisoul/osiris/blob/2197d83afcc6b02115cd44f2d49ae62066592d68/src/lib/geo.ts). The [upstream MIT license](../docs/UPSTREAM-LICENSE) applies.

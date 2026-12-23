@@ -233,6 +233,17 @@ impl Tracker {
         out
     }
 
+    /// Only continuous sessions can outlast the two-minute retention horizon.
+    pub(crate) fn expire_inactive(&mut self, at_ms: f64) {
+        self.active.retain(|t| {
+            if at_ms - t.at < 120_000. {
+                return true;
+            }
+            t.add_to(&mut self.departed);
+            false
+        });
+    }
+
     /// Keep cumulative counts, but never match boxes across a seek or source gap.
     pub fn discontinuity(&mut self) {
         self.departed = self.tally();
