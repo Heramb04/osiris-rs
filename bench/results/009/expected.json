@@ -1,0 +1,152 @@
+{
+  "decisions": [
+    2304,
+    "19476ec52803ddf7709864e3d52026ab86208b113d1c776f43e399fc4bc0614a"
+  ],
+  "totals": [
+    1152,
+    "a0f753f3d609d145e3afecb7329784ae5f4edb04a162ec698fb363350129cad6"
+  ],
+  "grids": [
+    [
+      1,
+      {
+        "columns": "minmax(0,3fr) repeat(1,minmax(0,1fr))",
+        "rows": "repeat(1,minmax(0,1fr))"
+      }
+    ],
+    [
+      1,
+      {
+        "columns": "minmax(0,3fr) repeat(1,minmax(0,1fr))",
+        "rows": "repeat(1,minmax(0,1fr))"
+      }
+    ],
+    [
+      2,
+      {
+        "columns": "minmax(0,3fr) repeat(1,minmax(0,1fr))",
+        "rows": "repeat(1,minmax(0,1fr))"
+      }
+    ],
+    [
+      2,
+      {
+        "columns": "minmax(0,3fr) repeat(1,minmax(0,1fr))",
+        "rows": "repeat(2,minmax(0,1fr))"
+      }
+    ],
+    [
+      2,
+      {
+        "columns": "minmax(0,3fr) repeat(1,minmax(0,1fr))",
+        "rows": "repeat(3,minmax(0,1fr))"
+      }
+    ],
+    [
+      3,
+      {
+        "columns": "minmax(0,3fr) repeat(1,minmax(0,1fr))",
+        "rows": "repeat(4,minmax(0,1fr))"
+      }
+    ],
+    [
+      3,
+      {
+        "columns": "minmax(0,3fr) repeat(2,minmax(0,1fr))",
+        "rows": "repeat(3,minmax(0,1fr))"
+      }
+    ],
+    [
+      4,
+      {
+        "columns": "minmax(0,3fr) repeat(2,minmax(0,1fr))",
+        "rows": "repeat(3,minmax(0,1fr))"
+      }
+    ],
+    [
+      4,
+      {
+        "columns": "minmax(0,3fr) repeat(2,minmax(0,1fr))",
+        "rows": "repeat(4,minmax(0,1fr))"
+      }
+    ]
+  ],
+  "manual": {
+    "wall": [
+      {
+        "id": "000"
+      },
+      {
+        "id": "0"
+      },
+      {
+        "id": "1"
+      },
+      {
+        "id": "cam-A"
+      },
+      {
+        "id": "cam-a"
+      },
+      {
+        "id": "東京"
+      },
+      {
+        "id": "left"
+      },
+      {
+        "id": "right"
+      }
+    ],
+    "added": [],
+    "open": [],
+    "refused": [
+      {
+        "id": "ninth"
+      }
+    ]
+  },
+  "assistant": {
+    "wall": [
+      {
+        "id": "0"
+      },
+      {
+        "id": "cam-A"
+      },
+      {
+        "id": "cam-a"
+      },
+      {
+        "id": "東京"
+      },
+      {
+        "id": "left"
+      },
+      {
+        "id": "right"
+      },
+      {
+        "id": "new"
+      },
+      {
+        "id": "next"
+      }
+    ],
+    "added": [
+      {
+        "id": "new"
+      },
+      {
+        "id": "next"
+      }
+    ],
+    "open": [
+      {
+        "id": "0"
+      }
+    ],
+    "refused": []
+  }
+}
