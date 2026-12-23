@@ -1,0 +1,177 @@
+{
+  "snapshot": {
+    "samples": [
+      [
+        0,
+        0,
+        true
+      ]
+    ],
+    "held": "blob:fixture-0",
+    "status": "done",
+    "mode": "frame",
+    "elapsed_ms": 40,
+    "decoded": 26
+  },
+  "watch": {
+    "samples": [
+      [
+        0,
+        0,
+        false
+      ],
+      [
+        250,
+        6,
+        false
+      ],
+      [
+        500,
+        12,
+        false
+      ],
+      [
+        750,
+        18,
+        false
+      ],
+      [
+        1000,
+        25,
+        false
+      ],
+      [
+        1250,
+        31,
+        false
+      ],
+      [
+        1500,
+        37,
+        false
+      ],
+      [
+        1750,
+        43,
+        false
+      ],
+      [
+        2000,
+        50,
+        false
+      ],
+      [
+        2250,
+        56,
+        false
+      ],
+      [
+        2500,
+        62,
+        false
+      ],
+      [
+        2750,
+        68,
+        false
+      ],
+      [
+        3000,
+        75,
+        false
+      ]
+    ],
+    "held": "blob:fixture-75",
+    "status": "done",
+    "mode": "watch",
+    "elapsed_ms": 3040,
+    "decoded": 101
+  },
+  "slow": {
+    "samples": [
+      [
+        0,
+        0,
+        false
+      ],
+      [
+        410,
+        10,
+        false
+      ],
+      [
+        820,
+        20,
+        false
+      ],
+      [
+        1230,
+        30,
+        false
+      ],
+      [
+        1640,
+        41,
+        false
+      ],
+      [
+        2050,
+        51,
+        false
+      ],
+      [
+        2460,
+        61,
+        false
+      ],
+      [
+        2870,
+        71,
+        false
+      ]
+    ],
+    "held": "blob:fixture-71",
+    "status": "done",
+    "mode": "watch",
+    "elapsed_ms": 3280,
+    "decoded": 107
+  },
+  "stalled": {
+    "samples": [
+      [
+        0,
+        0,
+        false
+      ]
+    ],
+    "held": "blob:fixture-0",
+    "status": "done",
+    "mode": "watch",
+    "elapsed_ms": 3000,
+    "decoded": 0
+  },
+  "still": {
+    "samples": [
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        5000,
+        125,
+        true
+      ],
+      [
+        10000,
+        250,
+        true
+      ]
+    ],
+    "held": "blob:fixture-250",
+    "status": "done",
+    "mode": "watch",
+    "elapsed_ms": 10040,
+    "decoded": 276
+  }
+}

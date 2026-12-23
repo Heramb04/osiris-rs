@@ -1,0 +1,20 @@
+{
+  "node": "v24.24.0",
+  "platform": "Linux x86_64",
+  "sha256": {
+    "bench/route.py": "7509a9b69fe83122b12f29492e8e5329b3e4008f9f055ac8fde9a379af3c217b",
+    "bench/route.mjs": "90b56e5cc3b640d9a6fcb53cc9f846e06dba86a5044a5be7fe2084a8077badd6",
+    "bench/reference/health-route.ts": "216f54a4795fc3e0b2a2feb0fa357da81d7d5426654b05f083a9fda833b4d38c",
+    "bench/reference/health-store.ts": "062d887574896175a783dceaeff551e8420bc1bda8c8d615eb033ca75bd3da83",
+    "bench/reference/feed-health.ts": "e2b840f5a6e3c72aced0a100930186f0d36385dc09589a483ed0dae9ce8f4b09"
+  },
+  "contract": "b9c59a6075f6897f831c073424e395b46e7afc5560c40a8a950aef1cbf4cc147",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "implementation": {
+    "src/service.rs": "819a66aea98b27ee8d05d7cc98aecff12ff3a668a4b926cd4ed9a8bb5c15cacc",
+    "src/bin/osiris-health.rs": "ced7386e0feb21a482e3ec67aa93b7834027e10ce34a6a93d4cc9a5a0142ac18",
+    "src/health.rs": "e86a1c44a39ebd22b86aaab7cfd166891866c923b71816a1a613f2d1623943c0",
+    "compat/health.mjs": "2712d0c8990b1c6922a928ef50cf134ea9541dd1c4f986b21685d163bc987643"
+  },
+  "start_utc": "2026-12-23T13:41:24+00:00"
+}
