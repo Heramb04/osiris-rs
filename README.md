@@ -31,3 +31,9 @@ See the [migration gates](docs/migration.md) and [contribution guide](CONTRIBUTI
 ## Origins and license
 
 This independent project follows [simplifaisoul/osiris at 2197d83](https://github.com/simplifaisoul/osiris/commit/2197d83afcc6b02115cd44f2d49ae62066592d68). It is unaffiliated with the original maintainers. New code is offered under the [MIT license](LICENSE). The [original copyright and MIT notice](docs/UPSTREAM-LICENSE) are preserved for upstream material.
+
+## Performance records
+
+[Camera catalogue benchmark](bench/README.md) · [First comparison](bench/results/001/table.md)
+
+Each port starts with the previous implementation on fixed synthetic inputs. Keep raw measurements and compare the outputs before interpreting the timings. The initial results measure catalogue operations only.

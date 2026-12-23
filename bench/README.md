@@ -21,3 +21,28 @@ Each trial is a new, sequential, low-priority process. Each gets the same genera
 The timed work is one count by format, one ordered selection of HLS and MJPEG cameras, and all great-circle distances in kilometres. Input parsing, reporting and result checks are outside the timed loop. Each trial also records wall time from process start through exit, CPU time and Linux peak resident set size from wait4. Those process figures include startup, input, runtime overhead, warm-ups and all measured passes. They cannot predict the whole desktop's resource use.
 
 Each record includes UTC start times, versions, SHA-256 hashes of inputs, harness and source files, individual timings, process measurements and a signature. Signature fields in order are HLS, MJPEG, MP4, JPG and iframe counts, live count, sum of selected row IDs, and rounded total kilometres. Never upload private settings, paths, device identifiers or actual recordings.
+
+Build the optimized example after the reference, then verify every row before accepting any timing result.
+
+```sh
+cargo build --offline --locked --release --example catalogue
+nice -n 15 python3 bench/measure.py audit
+nice -n 15 python3 bench/measure.py rust --output bench/results/002
+python3 bench/report.py bench/results/002 > bench/results/002/table.md
+```
+
+For the recorded Linux run, use the same host, priority and inputs for both processes. Run little else concurrently. Record unusual conditions. Keep timing comparisons out of CI pass/fail criteria. Use CI to enforce compatibility and reproducible summaries.
+
+## 001 · Local camera catalogue · 23 December 2026
+
+[Raw measurements and versions](results/001/) · [Results table](results/001/table.md) · [Original baseline commit](https://github.com/Heramb04/osiris-rs/commit/f297e60)
+
+**Combined median went from 15.68 ms to 7.42 ms per 80,000 rows.** The distance pass took most of the Rust time. Across all rows, the format and live membership matched in order. Both selected 26,681 rows. Maximum measured absolute distance difference was 2.15 × 10⁻¹⁰ km, within the one millimetre tolerance. Never use elapsed time as evidence of correctness.
+
+Measured sequentially on one Linux x86-64 system, with Node 24.24.0 and release-mode Rust 1.100.1. No processor affinity or fixed clock. The baseline was collected before the Rust port. The two series can be affected by scheduling, temperature and frequency changes. Rust borrows strings from one input buffer, whereas the reference allocates JavaScript objects. The process memory difference includes those representations and both runtimes. A desktop memory or frame-rate improvement remains unmeasured.
+
+The table uses medians across the 140 post-warm-up samples, except p95, which uses nearest rank. Process metrics are medians across seven launches. The combined metric is calculated per iteration. Separately computed medians need not sum to the combined median.
+
+## Next records
+
+Use the same approach for feed classification, catalogue loading, and later an identical recorded video clip. For components with no predecessor, including the thermal adapter, record functional checks and overhead without inventing a speedup. Keep actual traces, camera URLs and device details private. The final desktop comparison must include startup, idle and active CPU, total process-tree memory, frame delivery and dropped frames. It requires a separate hardware safety review before running.

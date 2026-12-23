@@ -267,3 +267,5 @@ impl<W: Worker> Drop for Supervisor<W> {
         let _ = self.unload();
     }
 }
+
+pub mod catalogue;

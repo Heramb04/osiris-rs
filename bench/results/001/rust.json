@@ -1,0 +1,27 @@
+{
+  "rows": 80000,
+  "trials": 7,
+  "warmups": 5,
+  "samples": 20,
+  "fixture_sha256": "a6d38c34cbe02d7540a61721a2ccfee9d49f16dba05e2d8fdee4896de9d04038",
+  "harness_sha256": "8753b08adadf5dea549feceba4c66ce92c9af3eb2f45fd29e5b512931d012ead",
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.14.10",
+  "started_utc": "2026-12-23T13:17:03+00:00",
+  "runtime": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "signature": [
+    13312,
+    13369,
+    6631,
+    33394,
+    13294,
+    26681,
+    1070511118,
+    802295926
+  ],
+  "sources": {
+    "src/catalogue.rs": "e75241e487fd26b2413844270c166d58d0b54d69dbe0a8fc8d7a9fd6babdfe2a",
+    "examples/catalogue.rs": "68aa7a1eced4e8ccadc672cbaab29a40387d49b3ba14d10cbc57886b99ee4bba"
+  }
+}
