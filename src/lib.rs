@@ -308,6 +308,8 @@ pub mod catalogue;
 #[cfg(target_os = "linux")]
 pub mod telemetry;
 
+pub mod wall;
+
 #[cfg(target_os = "linux")]
 pub mod guard;
 pub mod health;
