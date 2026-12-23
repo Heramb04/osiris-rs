@@ -1,0 +1,654 @@
+[
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "status": "serving",
+      "scope": "process",
+      "feed_health": "/api/health/feeds",
+      "checks_performed": "none",
+      "detail": "The application process is up and answering requests. Upstream feed availability is not checked by this endpoint \u2014 query the individual routes for that.",
+      "platform": "OSIRIS",
+      "version": "1.0.0",
+      "uptime_seconds": 12,
+      "geocoder": {
+        "served": 0,
+        "fromCache": 0,
+        "sent": 0,
+        "refused": 0,
+        "failed": 0,
+        "cached": 0,
+        "active": 0,
+        "queued": 0,
+        "configured": false,
+        "shared": null
+      },
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 500,
+    "cache": null,
+    "body": {
+      "earthquakes": [],
+      "error": "Failed to fetch earthquake data"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "earthquakes": [],
+      "error": "USGS unavailable"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=60, stale-while-revalidate=120",
+    "body": {
+      "earthquakes": [],
+      "total": 0,
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 500,
+    "cache": null,
+    "body": {
+      "outages": [],
+      "total": 0,
+      "error": "IODA unavailable"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "outages": [],
+      "total": 0,
+      "timestamp": "2027-01-15T08:00:00.000Z",
+      "source": "IODA (offline)"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=300, stale-while-revalidate=600",
+    "body": {
+      "outages": [],
+      "total": 0,
+      "timestamp": "2027-01-15T08:00:00.000Z",
+      "source": "IODA \u2014 Georgia Tech Internet Outage Detection"
+    }
+  },
+  {
+    "status": 502,
+    "cache": null,
+    "body": {
+      "error": "Rain radar unavailable"
+    }
+  },
+  {
+    "status": 502,
+    "cache": null,
+    "body": {
+      "error": "Rain radar unavailable"
+    }
+  },
+  {
+    "status": 502,
+    "cache": null,
+    "body": {
+      "error": "Rain radar unavailable"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=60, stale-while-revalidate=120",
+    "body": {
+      "earthquakes": [
+        {
+          "id": "event-1",
+          "lat": 2,
+          "lng": 1,
+          "depth": 3,
+          "magnitude": 2.7,
+          "place": "Test",
+          "time": 1800000000000,
+          "url": "https://example.org",
+          "tsunami": 0,
+          "type": "earthquake",
+          "felt": null,
+          "alert": null
+        },
+        {
+          "id": "event-2",
+          "lat": 0,
+          "lng": 0,
+          "depth": 0,
+          "magnitude": 5
+        },
+        {
+          "id": "event-3",
+          "lat": 8,
+          "lng": 5
+        }
+      ],
+      "total": 3,
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 500,
+    "cache": null,
+    "body": {
+      "earthquakes": [],
+      "error": "Failed to fetch earthquake data"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=300, stale-while-revalidate=600",
+    "body": {
+      "outages": [
+        {
+          "id": "ioda-IN-0",
+          "lat": 20,
+          "lng": 77,
+          "country": "IN",
+          "code": "IN",
+          "score": 0,
+          "level": "unknown",
+          "until": null,
+          "datasource": ""
+        },
+        {
+          "id": "ioda-GB-1",
+          "lat": 53.026,
+          "lng": -1.25,
+          "country": "GB",
+          "code": "GB",
+          "score": 13,
+          "level": "major",
+          "from": 100,
+          "until": 150,
+          "datasource": "one two three"
+        },
+        {
+          "id": "ioda-US-2",
+          "lat": 38.052,
+          "lng": -97.5,
+          "country": "US",
+          "code": "US",
+          "score": 3,
+          "level": "unknown",
+          "from": 800,
+          "until": 800,
+          "datasource": ""
+        }
+      ],
+      "total": 3,
+      "timestamp": "2027-01-15T08:00:00.000Z",
+      "source": "IODA \u2014 Georgia Tech Internet Outage Detection"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": null,
+      "kp_available": false,
+      "storm_level": "Unknown",
+      "storm_color": "#555555",
+      "kp_timestamp": "",
+      "alerts": [],
+      "solar_flares": [],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": null,
+      "kp_available": false,
+      "storm_level": "Unknown",
+      "storm_color": "#555555",
+      "kp_timestamp": "",
+      "alerts": [
+        {
+          "id": "alert-1800000000000",
+          "message": "Test"
+        },
+        {
+          "id": "id",
+          "issue_datetime": "today",
+          "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "solar_flares": [
+        {
+          "class": "M",
+          "begin": "yesterday",
+          "peak": "now"
+        }
+      ],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": 0,
+      "kp_available": true,
+      "storm_level": "Quiet",
+      "storm_color": "#00E676",
+      "kp_timestamp": "sample",
+      "alerts": [
+        {
+          "id": "alert-1800000000000",
+          "message": "Test"
+        },
+        {
+          "id": "id",
+          "issue_datetime": "today",
+          "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "solar_flares": [
+        {
+          "class": "M",
+          "begin": "yesterday",
+          "peak": "now"
+        }
+      ],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": 2.8,
+      "kp_available": true,
+      "storm_level": "Quiet",
+      "storm_color": "#00E676",
+      "kp_timestamp": "sample",
+      "alerts": [
+        {
+          "id": "alert-1800000000000",
+          "message": "Test"
+        },
+        {
+          "id": "id",
+          "issue_datetime": "today",
+          "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "solar_flares": [
+        {
+          "class": "M",
+          "begin": "yesterday",
+          "peak": "now"
+        }
+      ],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": 3,
+      "kp_available": true,
+      "storm_level": "Unsettled",
+      "storm_color": "#D4AF37",
+      "kp_timestamp": "sample",
+      "alerts": [
+        {
+          "id": "alert-1800000000000",
+          "message": "Test"
+        },
+        {
+          "id": "id",
+          "issue_datetime": "today",
+          "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "solar_flares": [
+        {
+          "class": "M",
+          "begin": "yesterday",
+          "peak": "now"
+        }
+      ],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": 4,
+      "kp_available": true,
+      "storm_level": "Minor (G1)",
+      "storm_color": "#FFD700",
+      "kp_timestamp": "sample",
+      "alerts": [
+        {
+          "id": "alert-1800000000000",
+          "message": "Test"
+        },
+        {
+          "id": "id",
+          "issue_datetime": "today",
+          "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "solar_flares": [
+        {
+          "class": "M",
+          "begin": "yesterday",
+          "peak": "now"
+        }
+      ],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": 5,
+      "kp_available": true,
+      "storm_level": "Moderate (G2)",
+      "storm_color": "#FFD700",
+      "kp_timestamp": "sample",
+      "alerts": [
+        {
+          "id": "alert-1800000000000",
+          "message": "Test"
+        },
+        {
+          "id": "id",
+          "issue_datetime": "today",
+          "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "solar_flares": [
+        {
+          "class": "M",
+          "begin": "yesterday",
+          "peak": "now"
+        }
+      ],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": 6,
+      "kp_available": true,
+      "storm_level": "Strong (G3)",
+      "storm_color": "#FF9500",
+      "kp_timestamp": "sample",
+      "alerts": [
+        {
+          "id": "alert-1800000000000",
+          "message": "Test"
+        },
+        {
+          "id": "id",
+          "issue_datetime": "today",
+          "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "solar_flares": [
+        {
+          "class": "M",
+          "begin": "yesterday",
+          "peak": "now"
+        }
+      ],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": 7.5,
+      "kp_available": true,
+      "storm_level": "Severe (G4)",
+      "storm_color": "#FF3D3D",
+      "kp_timestamp": "sample",
+      "alerts": [
+        {
+          "id": "alert-1800000000000",
+          "message": "Test"
+        },
+        {
+          "id": "id",
+          "issue_datetime": "today",
+          "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "solar_flares": [
+        {
+          "class": "M",
+          "begin": "yesterday",
+          "peak": "now"
+        }
+      ],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": 8,
+      "kp_available": true,
+      "storm_level": "Extreme (G5)",
+      "storm_color": "#FF1744",
+      "kp_timestamp": "sample",
+      "alerts": [
+        {
+          "id": "alert-1800000000000",
+          "message": "Test"
+        },
+        {
+          "id": "id",
+          "issue_datetime": "today",
+          "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "solar_flares": [
+        {
+          "class": "M",
+          "begin": "yesterday",
+          "peak": "now"
+        }
+      ],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": 9,
+      "kp_available": true,
+      "storm_level": "Extreme (G5)",
+      "storm_color": "#FF1744",
+      "kp_timestamp": "sample",
+      "alerts": [
+        {
+          "id": "alert-1800000000000",
+          "message": "Test"
+        },
+        {
+          "id": "id",
+          "issue_datetime": "today",
+          "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "solar_flares": [
+        {
+          "class": "M",
+          "begin": "yesterday",
+          "peak": "now"
+        }
+      ],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": null,
+    "body": {
+      "kp_index": 6.25,
+      "kp_available": true,
+      "storm_level": "Strong (G3)",
+      "storm_color": "#FF9500",
+      "kp_timestamp": "",
+      "alerts": [
+        {
+          "id": "alert-1800000000000",
+          "message": "x"
+        },
+        {
+          "id": "alert-1800000000000",
+          "message": "x"
+        },
+        {
+          "id": "alert-1800000000000",
+          "message": "x"
+        },
+        {
+          "id": "alert-1800000000000",
+          "message": "x"
+        },
+        {
+          "id": "alert-1800000000000",
+          "message": "x"
+        },
+        {
+          "id": "alert-1800000000000",
+          "message": "x"
+        },
+        {
+          "id": "alert-1800000000000",
+          "message": "x"
+        },
+        {
+          "id": "alert-1800000000000",
+          "message": "x"
+        },
+        {
+          "id": "alert-1800000000000",
+          "message": "x"
+        },
+        {
+          "id": "alert-1800000000000",
+          "message": "x"
+        }
+      ],
+      "solar_flares": [
+        {
+          "class": "C"
+        },
+        {
+          "class": "C"
+        },
+        {
+          "class": "C"
+        },
+        {
+          "class": "C"
+        },
+        {
+          "class": "C"
+        }
+      ],
+      "timestamp": "2027-01-15T08:00:00.000Z"
+    }
+  },
+  {
+    "status": 502,
+    "cache": null,
+    "body": {
+      "error": "Rain radar unavailable"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, max-age=60",
+    "body": {
+      "host": "https://example.org",
+      "frames": [
+        {
+          "time": 10000,
+          "path": "/v2/radar/Ab12"
+        },
+        {
+          "time": 11000,
+          "path": "/v2/radar/a"
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, max-age=60",
+    "body": {
+      "host": "https://example.org",
+      "frames": [
+        {
+          "time": 10000,
+          "path": "/v2/radar/Ab12"
+        },
+        {
+          "time": 11000,
+          "path": "/v2/radar/a"
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, max-age=60",
+    "body": {
+      "host": "https://example.org",
+      "frames": [
+        {
+          "time": 10000,
+          "path": "/v2/radar/Ab12"
+        },
+        {
+          "time": 11000,
+          "path": "/v2/radar/a"
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, max-age=60",
+    "body": {
+      "host": "https://example.org",
+      "frames": [
+        {
+          "time": 30000,
+          "path": "/v2/radar/Ab12"
+        },
+        {
+          "time": 31000,
+          "path": "/v2/radar/a"
+        }
+      ]
+    }
+  }
+]
