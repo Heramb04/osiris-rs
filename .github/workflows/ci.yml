@@ -49,3 +49,5 @@ jobs:
         run: |
           cargo build --locked --release --bin osiris-health
           python3 bench/route.py audit bench/results/004
+          cmp bench/results/004/responses.json bench/results/005/responses.json
+          node --test --test-timeout=10000 compat/health.test.mjs

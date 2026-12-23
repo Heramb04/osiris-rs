@@ -122,6 +122,37 @@ impl Monitor {
         if hosts.len() > 500 {
             return Err("excess hosts");
         }
+        // Validate the complete batch before exposing intermediate progress.
+        if let Some(rows) = msg.get("results") {
+            let rows = rows.as_array().ok_or("bad results")?;
+            if rows.len() > FEEDS.len()
+                || !self.running
+                || msg["generation"].as_u64() != Some(self.generation)
+                || !matches!(msg["op"].as_str(), Some("poll" | "finish"))
+            {
+                return Err("invalid sweep");
+            }
+            let mut remaining = self.pending.clone();
+            let mut updates = Vec::with_capacity(rows.len());
+            for row in rows {
+                let feed = row["id"]
+                    .as_str()
+                    .and_then(Feed::parse)
+                    .ok_or("unknown feed")?;
+                let at = row["at"].as_u64().ok_or("missing timestamp")?;
+                if !remaining.remove(&feed) {
+                    return Err("duplicate result");
+                }
+                updates.push((feed, at, check_for(feed, &row["data"])));
+            }
+            if msg["op"] == "finish" && !remaining.is_empty() {
+                return Err("incomplete sweep");
+            }
+            self.pending = remaining;
+            for (feed, at, check) in updates {
+                self.history.record(feed, at, check);
+            }
+        }
         match msg["op"].as_str() {
             Some("poll") => {
                 let manual = msg["refresh"] == true && now.saturating_sub(self.last) >= MANUAL;
@@ -144,22 +175,10 @@ impl Monitor {
                 let plan = start.then(|| FEEDS.map(|(id, _)| id));
                 Ok(json!({"report":report,"plan":plan,"generation":self.generation}))
             }
-            Some("result" | "finish")
+            Some("finish")
                 if !self.running || msg["generation"].as_u64() != Some(self.generation) =>
             {
                 Err("expired sweep")
-            }
-            Some("result") => {
-                let feed = msg["id"]
-                    .as_str()
-                    .and_then(Feed::parse)
-                    .ok_or("unknown feed")?;
-                if !self.pending.remove(&feed) {
-                    return Err("duplicate result");
-                }
-                self.history
-                    .record(feed, now, check_for(feed, &msg["data"]));
-                Ok(json!(true))
             }
             Some("finish") => {
                 if !self.pending.is_empty() {
@@ -209,10 +228,17 @@ mod tests {
             m.handle(&json!({"op":"finish","now":1_000_010,"generation":1}))
                 .is_err()
         );
-        let mut row =
-            json!({"op":"result","now":1_000_011,"generation":2,"id":"news","data":{"count":3}});
+        let one = json!({"id":"news","at":1_000_011,"data":{"count":3}});
+        let mut row = json!({"op":"poll","now":1_000_011,"generation":2,"results":[one]});
         assert!(m.handle(&row).is_err());
         row["generation"] = json!(1);
+        row["results"] = json!([one, one]);
+        assert!(m.handle(&row).is_err());
+        assert_eq!(
+            poll(&mut m, 1_000_011)["report"]["checks"][1]["state"],
+            "waiting"
+        );
+        row["results"] = json!([one]);
         m.handle(&row).unwrap();
         assert!(m.handle(&row).is_err());
         let results = poll(&mut m, 1_000_012);

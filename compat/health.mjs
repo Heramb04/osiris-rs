@@ -73,7 +73,12 @@ export function createHealth({monitor=()=>globalThis.__osirisHealth,fetch=global
   const hosts=()=>Array.from(monitor()?.hosts?.values()||[])
     .filter(h=>h.state!=='ok').slice(-500)
     .map(({name,state,at,good,detail})=>({name,state,at,good,detail}));
-  let pending=Promise.resolve();
+  let pending=Promise.resolve(),active,stable,sequence=0;
+  // Drain results on each poll so a user can still see partial progress.
+  function takeResults(){
+    if(!active?.results.length)return {};
+    return {generation:active.generation,results:active.results.splice(0)};
+  }
   async function probe(id){
     if(!known.has(id))throw Error('Unknown feed');
     if(id==='maritime'&&!ais())return {failure:'no-ais'};
@@ -89,18 +94,30 @@ export function createHealth({monitor=()=>globalThis.__osirisHealth,fetch=global
     }
   }
   async function sweep(plan,generation){
+    active={generation,results:[]};
     await Promise.all(Array.from({length:3},async()=>{
       while(plan.length&&!stop.signal.aborted){
         const id=plan.shift();
         const data=await probe(id);
-        await worker.send({op:'result',id,data,now:now(),generation});
+        active.results.push({id,data,at:now()});
       }
     }));
-    await worker.send({op:'finish',generation,now:now(),hosts:hosts()});
+    const finish=worker.send({op:'finish',generation,now:now(),hosts:hosts(),...takeResults()});
+    active=undefined;
+    await finish;
   }
   async function GET(request){
     const refresh=new URL(request.url).searchParams.get('refresh')==='1';
-    const {plan,report,generation}=await worker.send({op:'poll',now:now(),hosts:hosts(),refresh});
+    if(stop.signal.aborted)throw Error('Health worker unavailable');
+    const at=now(),errors=hosts();
+    if(stable&&!refresh&&!errors.length&&at>=stable.at&&at<stable.next)
+      return Response.json({...stable,at},{headers:{'Cache-Control':'no-store'}});
+    const key=++sequence;
+    stable=undefined;
+    const {plan,report,generation}=await worker.send({op:'poll',now:at,hosts:errors,refresh,...takeResults()});
+    // Never cache a running report or a host failure. The deadline is set by Rust.
+    if(key===sequence&&!report.running&&!errors.length&&report.checks.every(
+      row=>row.state!=='ok'||row.at+420000>=report.next))stable=report;
     if(plan){
       pending=sweep(plan,generation);
       pending.catch(worker.close);
