@@ -310,3 +310,4 @@ pub mod telemetry;
 
 #[cfg(target_os = "linux")]
 pub mod guard;
+pub mod health;

@@ -1,0 +1,18 @@
+{
+  "cases": 58,
+  "repetitions": 100,
+  "trials": 5,
+  "warmups": 3,
+  "iterations": 10,
+  "fixture": "b4443b35363ec6a670036086b6db9a36639363b4e23469dfebe5c88f48b0f7da",
+  "wrapper": "d17ab34a6c5c58d28dabac6d56beeca34b9a3c1aed853e3fc35535c184ff9b88",
+  "expected": "c7e93aba4c30755af336c03dc5bc2a470080a334c52b00e6d6f30467cc75b3a8",
+  "started_utc": "2026-12-23T13:30:17+00:00",
+  "platform": "Linux x86_64",
+  "sources": {
+    "src/health.rs": "e86a1c44a39ebd22b86aaab7cfd166891866c923b71816a1a613f2d1623943c0",
+    "examples/feeds.rs": "0c7eeb65a2d4747015393587352f5b2f2ceeb59dbaa6dabc4b907dd1cee3e7af"
+  },
+  "runtime": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "signature": 145000
+}

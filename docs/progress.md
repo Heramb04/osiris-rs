@@ -9,10 +9,11 @@ Keep entries in merge order. Preserve raw measurements under `bench/results`. Re
 | 2026-12-23 | [Read-only AMD sensor adapter, issue #4](https://github.com/Heramb04/osiris-rs/issues/4) | Six additional fixture tests. One explicit local sample produced three readings with limits. No private readings published | No automatic acceleration, continuous device polling or cooling certification |
 | 2026-12-23 | [Direct child guard, issue #7](https://github.com/Heramb04/osiris-rs/issues/7) | Ten Linux guard tests exercise admission, normal exit, fault cancellation, timeout and cleanup | One direct child only. No model or system configuration changes |
 | 2026-12-23 | [Linux process containment, issue #9](https://github.com/Heramb04/osiris-rs/issues/9) | Two parser tests and [three successful local service probes](../bench/results/002/README.md). All children were reaped | Limits checked by reading cgroup configuration. No stress testing or desktop integration |
+| 2026-12-23 | [Feed status, issue #11](https://github.com/Heramb04/osiris-rs/issues/11) | 37 tests overall and [58 matched feed responses](../bench/results/003/README.md) across all 17 types | Typed observations only. No remote provider timing or desktop integration |
 
 ## Next acceptance gates
 
-1. Capture a deterministic baseline for existing feed status rules before porting them. Compare empty, missing, stale, partial and recovered data.
+1. Build a local compatibility endpoint around normalized health observations. Compare status, timestamps, recovery and cache expiry on the same fixtures before switching any clients.
 2. Check a low-load launch prototype with fixed, allowlisted service entry points and rollback. Verify that worker scope extends to descendants.
 3. Size application-specific CPU and memory budgets before considering model integration. Keep acceleration off pending a separate cooling review.
 4. Use synthetic video before any playback comparison. Measure total resource use for the same desktop scene when both versions can display it safely.

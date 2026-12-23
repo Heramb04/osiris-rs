@@ -45,3 +45,7 @@ Each port starts with the previous implementation on fixed synthetic inputs. Kee
 ## Worker lifecycle
 
 The [Linux direct child guard](docs/worker-guard.md) checks RAM headroom before launch and can reap an owned child if the caller stops sending valid policy ticks. Model and desktop integration remain disabled.
+
+## Feed health
+
+The [feed classifier comparison](bench/results/003/README.md) checks status and detail strings across 17 feed types. The Rust library also tracks last-success timestamps and distinguishes repeated failures at one host from a broader outage. This is offline logic. The installed app still uses its existing network services.
