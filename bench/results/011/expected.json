@@ -1,0 +1,217 @@
+[
+  {
+    "status": 302,
+    "location": "https://imgs.mobilitat.ad/prod/cam01.gif?t=6000000",
+    "error": null
+  },
+  {
+    "status": 302,
+    "location": "https://imgs.mobilitat.ad/prod/road_A-1.GIF?t=6000000",
+    "error": null
+  },
+  {
+    "status": 400,
+    "location": null,
+    "error": "unknown camera"
+  },
+  {
+    "status": 400,
+    "location": null,
+    "error": "unknown camera"
+  },
+  {
+    "status": 400,
+    "location": null,
+    "error": "unknown camera"
+  },
+  {
+    "status": 400,
+    "location": null,
+    "error": "unknown camera"
+  },
+  {
+    "status": 400,
+    "location": null,
+    "error": "unknown camera"
+  },
+  {
+    "status": 302,
+    "location": "https://images.data.gov.sg/api/traffic-images/test.jpg",
+    "error": null
+  },
+  {
+    "status": 302,
+    "location": "https://images.data.gov.sg/api/traffic-images/test.jpg",
+    "error": null
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 302,
+    "location": "https://www.tarktee.ee/images/12/12_202701010130.jpg",
+    "error": null
+  },
+  {
+    "status": 302,
+    "location": "https://www.tarktee.ee/images/12/12_202701010130.jpg",
+    "error": null
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 302,
+    "location": "https://aipchile.dgac.gob.cl/camara/ftp/one.jpg",
+    "error": null
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 302,
+    "location": "https://aipchile.dgac.gob.cl/camara/ftp/test%20folder/a.jpg",
+    "error": null
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 302,
+    "location": "https://www.road-info-prvs.mlit.go.jp/roadinfo/img/doro_gazo/pc/20270101000000/81AB99.jpg",
+    "error": null
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  },
+  {
+    "status": 404,
+    "location": null,
+    "error": "That camera has no current picture"
+  }
+]
