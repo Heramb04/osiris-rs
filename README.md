@@ -8,13 +8,15 @@ An independent Rust migration of [Osiris](https://github.com/simplifaisoul/osiri
 
 The [camera wall prototype](docs/camera-wall.md) preserves manual and assistant admission, spotlight layout and live summary behavior. [Record 009](bench/results/009/README.md) covers synthetic wall operations.
 
-## Native desktop map
+## Original Osiris dashboard
 
-The [offline desktop](docs/desktop.md) draws a software-rendered world map with local search, camera locations and format filters. [Record 012](bench/results/012/README.md) covers place lookups and memory. Run on Linux with X11 or XWayland.
+The main interface target is the existing Osiris dashboard, including the MapLibre globe, original controls, typefaces and menus. Serve a trusted local production build with the [Rust interface host](docs/interface.md). This mode reuses the original browser components. The server implements a subset of the data routes. [Record 015](bench/results/015/README.md) describes the comparison.
 
 ```sh
-cargo run --locked --release --features desktop --bin osiris-desktop -- --search "zoom into Tokyo"
+cargo run --locked --release --features native --bin osiris-local -- --ui /path/to/build --port 0
 ```
+
+The default network policy blocks external tiles and media. Add `--online-ui` for the original map tiles and external media. This lets the browser contact providers directly.
 
 ## Run locally
 
@@ -79,3 +81,11 @@ The [feed classifier comparison](bench/results/003/README.md) checks status and 
 The [experimental health adapter](compat/health.mjs) keeps provider I/O in Node and sends bounded observations to a Rust subprocess. [HTTP comparisons](bench/results/005/README.md) cover cache expiry, partial progress, retry and recovery. The installed desktop remains unchanged.
 
 The [compatibility ledger](docs/compatibility.md) records the installed route inventory, opt-in standalone test and rollback. [Record 006](bench/results/006/README.md) includes memory samples and worker loss tests.
+
+## Separate native rendering experiment
+
+The [offline desktop](docs/desktop.md) draws a software-rendered world map with local search, camera locations and format filters. [Record 012](bench/results/012/README.md) covers place lookups and memory. Run on Linux with X11 or XWayland.
+
+```sh
+cargo run --locked --release --features desktop --bin osiris-desktop -- --search "zoom into Tokyo"
+```

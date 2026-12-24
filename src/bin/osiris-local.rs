@@ -5,6 +5,8 @@ mod catalog;
 mod feeds;
 #[path = "local/images.rs"]
 mod images;
+#[path = "local/interface.rs"]
+mod interface;
 #[path = "local/regions.rs"]
 mod regions;
 use catalog::{Catalog, Query};
@@ -31,6 +33,7 @@ fn escape(s: &str) -> String {
         .replace('\'', "&#39;")
 }
 struct App {
+    ui: Option<interface::Interface>,
     feeds: Feeds,
     pictures: Option<images::Pictures>,
     catalog: Option<Catalog>,
@@ -142,32 +145,35 @@ impl App {
         out.push_str("</main></body></html>");
         out
     }
-    fn route(&self, req: &Request) -> Output {
+    fn validate(&self, req: &Request) -> Result<(), Output> {
         let mut hosts = req.headers().iter().filter(|h| h.field.equiv("Host"));
         let Some(h) = hosts.next() else {
-            return error(403, "Missing host");
+            return Err(error(403, "Missing host"));
         };
         let host = h.value.as_str();
         if hosts.next().is_some()
             || !(host == format!("127.0.0.1:{}", self.port)
                 || host == format!("localhost:{}", self.port))
         {
-            return error(403, "Local requests only");
+            return Err(error(403, "Local requests only"));
         }
         for h in req.headers() {
             if (h.field.equiv("Origin") && h.value.as_str() != format!("http://{host}"))
                 || (h.field.equiv("Sec-Fetch-Site")
                     && !matches!(h.value.as_str(), "none" | "same-origin"))
             {
-                return error(403, "Cross-origin request refused");
+                return Err(error(403, "Cross-origin request refused"));
             }
         }
         if !matches!(req.method(), Method::Get | Method::Head) {
-            return error(405, "Read only");
+            return Err(error(405, "Read only"));
         }
         if req.url().len() > 4096 {
-            return error(414, "Query too long");
+            return Err(error(414, "Query too long"));
         }
+        Ok(())
+    }
+    fn route(&self, req: &Request) -> Output {
         let (path, params) = req.url().split_once('?').unwrap_or((req.url(), ""));
         let mut q = Query::new();
         for (key, val) in form_urlencoded::parse(params.as_bytes()) {
@@ -214,22 +220,33 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut live = false;
     let mut pictures = false;
     let mut file = None;
+    let mut build = None;
+    let mut online = false;
     let mut args = std::env::args().skip(1);
     while let Some(key) = args.next() {
         match key.as_str() {
+            "--ui" => build = Some(args.next().ok_or("missing UI build")?),
+            "--online-ui" => online = true,
             "--port" => port = args.next().ok_or("missing port")?.parse()?,
             "--live" => live = true,
             "--pictures" => pictures = true,
             "--catalog" => file = Some(args.next().ok_or("missing catalogue")?),
             "-h" | "--help" => {
                 println!(
-                    "osiris-local [--port PORT] [--catalog FILE] [--live] [--pictures]\nOffline by default. --live contacts USGS, NOAA, RainViewer and IODA. --pictures enables camera publishers on request."
+                    "osiris-local [--ui BUILD [--online-ui]] [--port PORT] [--catalog FILE] [--live] [--pictures]\nOffline by default. --ui serves the original production interface. --online-ui allows its HTTPS map, media and data requests. --live contacts USGS, NOAA, RainViewer and IODA. --pictures enables camera publishers on request."
                 );
                 return Ok(());
             }
             _ => return Err("unknown flag, see --help".into()),
         }
     }
+    if online && build.is_none() {
+        return Err("--online-ui requires --ui BUILD".into());
+    }
+    let ui = build
+        .as_deref()
+        .map(|path| interface::Interface::load(path, online))
+        .transpose()?;
     let catalog = file.as_deref().map(Catalog::load).transpose()?;
     let server = Server::http(("127.0.0.1", port)).map_err(|e| e.to_string())?;
     let port = server
@@ -239,6 +256,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .port();
     let feeds = Feeds::new(live, catalog.as_ref().map(|c| &c.observation));
     let app = App {
+        ui,
         feeds,
         catalog,
         pictures: pictures.then(images::Pictures::new),
@@ -256,7 +274,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 fn serve(server: &Server, app: &App) {
     for req in server.incoming_requests() {
-        let (code, kind, body) = app.route(&req);
+        let (code, kind, body) = match app.validate(&req) {
+            Err(e) => e,
+            Ok(()) => {
+                let path = req.url().split('?').next().unwrap_or_default();
+                if let Some(ui) = &app.ui {
+                    if !path.starts_with("/api/") || path == "/api/basemap/style" {
+                        if let Some(reply) = ui.response(&req) {
+                            let _ = req.respond(reply);
+                            continue;
+                        }
+                        error(404, "Unknown interface resource")
+                    } else {
+                        app.route(&req)
+                    }
+                } else {
+                    app.route(&req)
+                }
+            }
+        };
         let mut reply = if code == 302 {
             let Ok(location) = Header::from_bytes("Location", body.as_bytes()) else {
                 let _ = req.respond(Response::empty(502));

@@ -16,6 +16,7 @@ Keep entries in merge order. Preserve raw measurements under `bench/results`. Re
 | 2026-12-24 | [Publisher image lookups, issue #23](https://github.com/Heramb04/osiris-rs/issues/23) | [43 matched picture responses](../bench/results/011/README.md) and one successful image signature check per publisher | No sustained availability claim or live video test |
 | 2026-12-24 | [Native software map, issue #25](https://github.com/Heramb04/osiris-rs/issues/25) | [47 place and coordinate checks](../bench/results/012/README.md), interactive controls and offscreen renders | 2D outline map and saved positions. Desktop streaming and full layers remain open |
 | 2026-12-24 | [Desktop HLS player, issue #27](https://github.com/Heramb04/osiris-rs/issues/27) | [144 matched media decisions](../bench/results/013/README.md), changing frames and decoder cleanup | Restricted public HLS subset, one software-decoded stream |
+| 2026-12-24 | [Original dashboard host, issue #30](https://github.com/Heramb04/osiris-rs/issues/30) | [115 identical response bodies and one matching map style](../bench/results/015/README.md), 34 measured controls, 10 layer groups | Original browser runtime remains. Data routes are incomplete. Screenshots have small timing differences |
 
 ## Next acceptance gates
 
