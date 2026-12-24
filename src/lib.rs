@@ -329,3 +329,5 @@ pub mod media;
 
 #[cfg(feature = "native")]
 pub mod camera_sources;
+#[cfg(feature = "native")]
+pub mod frames;

@@ -5,6 +5,8 @@ mod catalog;
 mod dashboard;
 #[path = "local/feeds.rs"]
 mod feeds;
+#[path = "local/frames.rs"]
+mod frames;
 #[path = "local/images.rs"]
 mod images;
 #[path = "local/interface.rs"]
@@ -41,7 +43,8 @@ struct App {
     ui: Option<interface::Interface>,
     feeds: Feeds,
     sources: Option<sources::Service>,
-    pictures: Option<images::Pictures>,
+    pictures: Option<std::sync::Arc<images::Pictures>>,
+    frames: Option<frames::Service>,
     catalog: Option<Catalog>,
     start: Instant,
     port: u16,
@@ -280,13 +283,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .ok_or("missing local address")?
         .port();
     let feeds = Feeds::new(live, catalog.as_ref().map(|c| &c.observation));
+    let images = pictures.then(|| std::sync::Arc::new(images::Pictures::new()));
     let app = App {
         dashboard: dashboard::Dashboard::default(),
         ui,
         feeds,
         catalog,
         sources: pictures.then(sources::Service::new),
-        pictures: pictures.then(images::Pictures::new),
+        frames: images.clone().map(frames::Service::new),
+        pictures: images,
         start,
         port,
     };
@@ -305,6 +310,15 @@ fn serve(server: &Server, app: &App) {
             Err(e) => e,
             Ok(()) => {
                 let path = req.url().split('?').next().unwrap_or_default();
+                if matches!(path, "/api/cctv/frame" | "/api/cctv/proxy") {
+                    frames::dispatch(
+                        app.frames.as_ref(),
+                        app.catalog.as_ref(),
+                        path == "/api/cctv/proxy",
+                        req,
+                    );
+                    continue;
+                }
                 let publisher = match path {
                     "/api/cctv/stream" => Some("stream"),
                     "/api/cctv/texas/snapshot" => Some("texas"),

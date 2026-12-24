@@ -24,6 +24,7 @@ struct Row {
     position: Option<(f64, f64)>,
 }
 pub struct Catalog {
+    proxies: HashSet<String>,
     order: Vec<&'static str>,
     date: String,
     by_region: HashMap<&'static str, Vec<Row>>,
@@ -87,6 +88,7 @@ impl Catalog {
         let all: Fields =
             serde_json::from_str(root.get("regions").ok_or("missing regions")?.get())?;
         let order: Vec<&'static str> = serde_json::from_str(REGIONS)?;
+        let mut proxies = HashSet::new();
         let mut by_region = HashMap::new();
         let mut count = 0;
         for &name in &order {
@@ -110,6 +112,16 @@ impl Catalog {
                 if !v.is_object() {
                     return Err("invalid camera entry".into());
                 }
+                if v["feed_url"]
+                    .as_str()
+                    .is_some_and(|s| s.starts_with("/api/cctv/proxy?"))
+                {
+                    if let Some(url) = osiris_supervisor::frames::still(&v) {
+                        if osiris_supervisor::frames::allowed(&url) {
+                            proxies.insert(url);
+                        }
+                    }
+                }
                 rows.push(projection(&v, item));
             }
             by_region.insert(name, rows);
@@ -120,11 +132,25 @@ impl Catalog {
             .collect();
         let observation = json!({"count":count,"regions":order.len(),"pending":pending});
         Ok(Self {
+            proxies,
             order,
             date: timestamp(at),
             by_region,
             observation,
         })
+    }
+    pub fn has_proxy(&self, url: &str) -> bool {
+        self.proxies.contains(url)
+    }
+    pub fn still(&self, id: &str) -> Option<Option<String>> {
+        let row = self
+            .order
+            .iter()
+            .filter_map(|name| self.by_region.get(name))
+            .flatten()
+            .find(|row| row.id == id)?;
+        let v: V = serde_json::from_str(row.raw.get()).ok()?;
+        Some(osiris_supervisor::frames::still(&v))
     }
     pub fn api(&self, q: &Query) -> (u16, String) {
         let bounds=match q.get("bbox"){

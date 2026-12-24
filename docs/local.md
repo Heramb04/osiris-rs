@@ -62,3 +62,9 @@ The live worker queries three fixed weather sources in order, sharing the five-m
 With `--pictures`, the original dashboard can request stream locations for Mississippi, West Virginia and Seoul via `/api/cctv/stream`. The Texas and Budapest snapshot routes decode JPEGs from each publisher’s response. Hostnames and request forms are fixed. The client supplies camera identifiers only. The service never accepts an arbitrary URL. The browser needs `--online-ui` to follow a public media redirect.
 
 One worker handles these five sources with eight queue slots, a ten-second upstream timeout and a 12 MiB cache limit for response data. Successful stream locations expire after 30 minutes. The lookup cache retains Texas snapshots for 20 seconds and Budapest snapshots for one minute. A rejected ID, an unavailable response and a busy queue are distinct. Check `/api/cctv/sources` for the latest result by agency. A resolved URL means a link was found. It does not verify subsequent media delivery.
+
+## Still frames for analysis
+
+With `--catalog FILE --pictures`, `/api/cctv/frame?id=...` reads the saved entry and returns JPEG, PNG, WebP or GIF bytes with the original `X-Frame-At` timestamp. Streaming-only entries return 422. Four rotating publishers can resolve current image links. The legacy `/api/cctv/proxy` path accepts only exact image addresses already stored as proxy entries in the selected catalogue. Both paths require [listed HTTPS publishers](../fixtures/frame-hosts.txt), reject redirects and never request user-selected private hosts.
+
+The server admits 90 requests per minute across these two paths, uses one worker and eight queue slots, limits images to 4 MB and caches up to 12 MB for four seconds. A full queue returns 503. A missing ID returns 404. Unsupported providers return an error. The browser still performs inference. A successful frame response alone does not verify the detector.

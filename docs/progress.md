@@ -20,6 +20,7 @@ Keep entries in merge order. Preserve raw measurements under `bench/results`. Re
 | 2026-12-24 | [Keyless dashboard data, issue #32](https://github.com/Heramb04/osiris-rs/issues/32) | [Five response checks](../bench/results/016/README.md), directory fields and snapshot expiry | Static ports and broadcaster directory only. Other counts remain unavailable. Radar token setup hint differs |
 | 2026-12-24 | [Weather alerts, issue #34](https://github.com/Heramb04/osiris-rs/issues/34) | [12 responses matched](../bench/results/017/README.md), 3 live providers answered, outage and recovery checks | Weather uses the shared five-minute refresh loop. Availability varies |
 | 2026-12-24 | [Public transport camera services, issue #36](https://github.com/Heramb04/osiris-rs/issues/36) | [55 comparisons](../bench/results/018/README.md), three playlist redirects and two JPEG responses | Spot checks only. Publisher availability and stream decoding vary |
+| 2026-12-24 | [Camera frames, issue #38](https://github.com/Heramb04/osiris-rs/issues/38) | [62 decisions](../bench/results/019/README.md), four public image checks and cache replay | Exact catalogue matches on listed HTTPS publishers. Inference remains in the client |
 
 ## Next acceptance gates
 
