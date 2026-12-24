@@ -1,6 +1,8 @@
 //! Standalone, loopback-only Rust runtime. Network providers are opt-in.
 #[path = "local/catalog.rs"]
 mod catalog;
+#[path = "local/dashboard.rs"]
+mod dashboard;
 #[path = "local/feeds.rs"]
 mod feeds;
 #[path = "local/images.rs"]
@@ -33,6 +35,7 @@ fn escape(s: &str) -> String {
         .replace('\'', "&#39;")
 }
 struct App {
+    dashboard: dashboard::Dashboard,
     ui: Option<interface::Interface>,
     feeds: Feeds,
     pictures: Option<images::Pictures>,
@@ -180,6 +183,16 @@ impl App {
             q.entry(key.into_owned())
                 .or_insert_with(|| val.into_owned());
         }
+        if let Some(reply) = self.dashboard.route(
+            path,
+            &q,
+            now(),
+            self.catalog
+                .as_ref()
+                .and_then(|c| c.observation["count"].as_u64()),
+        ) {
+            return reply;
+        }
         match path {
             "/" => (200, HTML, self.page(&q)),
             "/api/health" => send(health(now(), self.start.elapsed().as_secs())),
@@ -256,6 +269,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .port();
     let feeds = Feeds::new(live, catalog.as_ref().map(|c| &c.observation));
     let app = App {
+        dashboard: dashboard::Dashboard::default(),
         ui,
         feeds,
         catalog,
