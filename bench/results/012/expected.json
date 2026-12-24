@@ -1,0 +1,1380 @@
+[
+  [
+    [
+      "Tokyo, Japan",
+      "city",
+      35.69,
+      139.692,
+      9733276,
+      true
+    ],
+    [
+      "Tokyo, Japan",
+      "region",
+      35.672,
+      139.597,
+      16796972,
+      false
+    ],
+    [
+      "Nishi-Tokyo-shi, Tokyo, Japan",
+      "city",
+      35.725,
+      139.538,
+      207388,
+      false
+    ]
+  ],
+  [
+    [
+      "Lyon, Auvergne-Rhône-Alpes, France",
+      "city",
+      45.749,
+      4.848,
+      520774,
+      false
+    ],
+    [
+      "Lyons, Illinois, United States",
+      "city",
+      41.813,
+      -87.818,
+      10722,
+      false
+    ],
+    [
+      "Sainte-Foy-lès-Lyon, Auvergne-Rhône-Alpes, France",
+      "city",
+      45.734,
+      4.803,
+      21893,
+      false
+    ],
+    [
+      "South Lyon, Michigan, United States",
+      "city",
+      42.461,
+      -83.652,
+      11722,
+      false
+    ]
+  ],
+  [
+    [
+      "Par, England, United Kingdom",
+      "city",
+      50.351,
+      -4.703,
+      9462,
+      false
+    ],
+    [
+      "Paraná, Brazil",
+      "region",
+      -24.51,
+      -51.73,
+      11331718,
+      false
+    ],
+    [
+      "Pará, Brazil",
+      "region",
+      -3.002,
+      -49.863,
+      8802702,
+      false
+    ],
+    [
+      "Paraguay",
+      "country",
+      -25.077,
+      -56.865,
+      3949938,
+      false
+    ],
+    [
+      "Paraíba, Brazil",
+      "region",
+      -7.064,
+      -36.449,
+      3744214,
+      false
+    ],
+    [
+      "Paris, Île-de-France, France",
+      "city",
+      48.853,
+      2.349,
+      2138551,
+      true
+    ],
+    [
+      "Paranaque City, National Capital Region, Philippines",
+      "city",
+      14.482,
+      121.017,
+      703245,
+      false
+    ],
+    [
+      "Parbhani, Maharashtra, India",
+      "city",
+      19.269,
+      76.771,
+      307170,
+      false
+    ]
+  ],
+  [
+    [
+      "São Paulo, Brazil",
+      "city",
+      -23.547,
+      -46.636,
+      12400232,
+      false
+    ],
+    [
+      "São Paulo, Brazil",
+      "region",
+      -22.315,
+      -48.296,
+      45463494,
+      false
+    ],
+    [
+      "São Paulo de Olivença, Amazonas, Brazil",
+      "city",
+      -3.378,
+      -68.872,
+      40073,
+      false
+    ],
+    [
+      "São Paulo de Frades, Coimbra, Portugal",
+      "city",
+      40.247,
+      -8.394,
+      17154,
+      false
+    ],
+    [
+      "São Paulo do Potengi, Rio Grande do Norte, Brazil",
+      "city",
+      -5.895,
+      -35.763,
+      16786,
+      false
+    ],
+    [
+      "São Paulo das Missões, Rio Grande do Sul, Brazil",
+      "city",
+      -28.021,
+      -54.936,
+      5846,
+      false
+    ]
+  ],
+  [
+    [
+      "New York, United States",
+      "region",
+      41.652,
+      -74.487,
+      24158033,
+      false
+    ],
+    [
+      "New York City, New York, United States",
+      "city",
+      40.714,
+      -74.006,
+      8804190,
+      false
+    ],
+    [
+      "West New York, New Jersey, United States",
+      "city",
+      40.788,
+      -74.014,
+      53366,
+      false
+    ]
+  ],
+  [
+    [
+      "Münchenstein, Basel-Landschaft, Switzerland",
+      "city",
+      47.518,
+      7.61,
+      11644,
+      false
+    ],
+    [
+      "Münchenbuchsee, Bern, Switzerland",
+      "city",
+      47.022,
+      7.45,
+      9801,
+      false
+    ],
+    [
+      "Ottobrunn bei München, Bavaria, Germany",
+      "city",
+      48.065,
+      11.663,
+      19204,
+      false
+    ],
+    [
+      "Grafing bei München, Bavaria, Germany",
+      "city",
+      48.046,
+      11.968,
+      13942,
+      false
+    ]
+  ],
+  [
+    [
+      "Delhi, India",
+      "city",
+      28.652,
+      77.231,
+      11034555,
+      false
+    ],
+    [
+      "Delhi, California, United States",
+      "city",
+      37.432,
+      -120.779,
+      10755,
+      false
+    ],
+    [
+      "Delhi, Ontario, Canada",
+      "city",
+      42.85,
+      -80.5,
+      5344,
+      false
+    ],
+    [
+      "Delhi, India",
+      "region",
+      28.649,
+      77.144,
+      17803300,
+      false
+    ],
+    [
+      "Delhi Cantonment, Delhi, India",
+      "city",
+      28.6,
+      77.133,
+      110351,
+      false
+    ],
+    [
+      "Delhi Hills, Ohio, United States",
+      "city",
+      39.093,
+      -84.613,
+      5259,
+      false
+    ],
+    [
+      "New Delhi, Delhi, India",
+      "city",
+      28.621,
+      77.215,
+      317797,
+      true
+    ]
+  ],
+  [
+    [
+      "São Paulo, Brazil",
+      "city",
+      -23.547,
+      -46.636,
+      12400232,
+      false
+    ],
+    [
+      "São Paulo, Brazil",
+      "region",
+      -22.315,
+      -48.296,
+      45463494,
+      false
+    ],
+    [
+      "São Luís, Maranhão, Brazil",
+      "city",
+      -2.53,
+      -44.303,
+      917237,
+      false
+    ],
+    [
+      "São Bernardo do Campo, São Paulo, Brazil",
+      "city",
+      -23.694,
+      -46.565,
+      840499,
+      false
+    ],
+    [
+      "São José dos Campos, São Paulo, Brazil",
+      "city",
+      -23.179,
+      -45.887,
+      727078,
+      false
+    ],
+    [
+      "São José do Rio Preto, São Paulo, Brazil",
+      "city",
+      -20.82,
+      -49.379,
+      480393,
+      false
+    ],
+    [
+      "São João de Meriti, Rio de Janeiro, Brazil",
+      "city",
+      -22.804,
+      -43.372,
+      466536,
+      false
+    ],
+    [
+      "São José dos Pinhais, Paraná, Brazil",
+      "city",
+      -25.53,
+      -49.208,
+      349880,
+      false
+    ]
+  ],
+  [
+    [
+      "Lisbon, Portugal",
+      "city",
+      38.725,
+      -9.15,
+      517802,
+      true
+    ],
+    [
+      "Lisbon, Maine, United States",
+      "city",
+      44.031,
+      -70.104,
+      9392,
+      false
+    ],
+    [
+      "Lisbon, Portugal",
+      "region",
+      38.821,
+      -9.208,
+      2643672,
+      false
+    ]
+  ],
+  [
+    [
+      "Berlin, State of Berlin, Germany",
+      "city",
+      52.524,
+      13.411,
+      3426354,
+      true
+    ],
+    [
+      "Berlín, Usulutan, El Salvador",
+      "city",
+      13.5,
+      -88.533,
+      11313,
+      false
+    ],
+    [
+      "Berlin, New Hampshire, United States",
+      "city",
+      44.469,
+      -71.185,
+      9367,
+      false
+    ],
+    [
+      "Berlin, New Jersey, United States",
+      "city",
+      39.791,
+      -74.929,
+      7590,
+      false
+    ],
+    [
+      "Berlin, Wisconsin, United States",
+      "city",
+      43.968,
+      -88.943,
+      5420,
+      false
+    ],
+    [
+      "Berlin, Maryland, United States",
+      "city",
+      38.323,
+      -75.218,
+      5065,
+      false
+    ],
+    [
+      "State of Berlin, Germany",
+      "region",
+      52.524,
+      13.411,
+      3426354,
+      false
+    ],
+    [
+      "New Berlin, Wisconsin, United States",
+      "city",
+      42.976,
+      -88.108,
+      39825,
+      false
+    ]
+  ],
+  [
+    [
+      "Canada",
+      "country",
+      48.72,
+      -83.64,
+      34198881,
+      false
+    ],
+    [
+      "Cañada de Gómez, Santa Fe, Argentina",
+      "city",
+      -32.82,
+      -61.395,
+      36000,
+      false
+    ],
+    [
+      "La Cañada Flintridge, California, United States",
+      "city",
+      34.199,
+      -118.188,
+      20246,
+      false
+    ],
+    [
+      "Villanueva de la Cañada, Madrid, Spain",
+      "city",
+      40.447,
+      -4.004,
+      16804,
+      false
+    ],
+    [
+      "La Cañada, Querétaro, Mexico",
+      "city",
+      20.606,
+      -100.331,
+      10506,
+      false
+    ],
+    [
+      "Little Canada, Minnesota, United States",
+      "city",
+      45.027,
+      -93.088,
+      10319,
+      false
+    ]
+  ],
+  [
+    [
+      "Cape Town, Western Cape, South Africa",
+      "city",
+      -33.926,
+      18.423,
+      4772846,
+      false
+    ],
+    [
+      "Cape Coast, Central, Ghana",
+      "city",
+      5.105,
+      -1.247,
+      212426,
+      false
+    ],
+    [
+      "Cape Coral, Florida, United States",
+      "city",
+      26.563,
+      -81.95,
+      175229,
+      false
+    ],
+    [
+      "Capelle aan den IJssel, South Holland, The Netherlands",
+      "city",
+      51.929,
+      4.578,
+      65255,
+      false
+    ],
+    [
+      "Capelinha, Minas Gerais, Brazil",
+      "city",
+      -17.691,
+      -42.516,
+      39626,
+      false
+    ],
+    [
+      "Cape Girardeau, Missouri, United States",
+      "city",
+      37.306,
+      -89.518,
+      39462,
+      false
+    ],
+    [
+      "Capela, Sergipe, Brazil",
+      "city",
+      -10.503,
+      -37.053,
+      34514,
+      false
+    ],
+    [
+      "Capela do Alto, São Paulo, Brazil",
+      "city",
+      -23.471,
+      -47.735,
+      22866,
+      false
+    ]
+  ],
+  [
+    [
+      "San Jose, California, United States",
+      "city",
+      37.339,
+      -121.895,
+      997368,
+      false
+    ],
+    [
+      "San José, Costa Rica",
+      "city",
+      9.934,
+      -84.085,
+      335007,
+      true
+    ],
+    [
+      "San Jose, Mimaropa, Philippines",
+      "city",
+      12.353,
+      121.068,
+      143495,
+      false
+    ],
+    [
+      "San Jose, Bicol Region, Philippines",
+      "city",
+      13.35,
+      123.55,
+      35768,
+      false
+    ],
+    [
+      "San José, Alajuela Province, Costa Rica",
+      "city",
+      10.952,
+      -85.136,
+      31430,
+      false
+    ],
+    [
+      "San Jose, Caraga, Philippines",
+      "city",
+      10.18,
+      125.568,
+      26735,
+      false
+    ],
+    [
+      "San José, Catamarca, Argentina",
+      "city",
+      -28.388,
+      -65.701,
+      12700,
+      false
+    ],
+    [
+      "San Jose, Central Luzon, Philippines",
+      "city",
+      15.033,
+      120.783,
+      7461,
+      false
+    ]
+  ],
+  [],
+  [
+    [
+      "Doha, Baladiyat ad Dawhah, Qatar",
+      "city",
+      25.285,
+      51.531,
+      344939,
+      true
+    ],
+    [
+      "Doha, Haryana, India",
+      "city",
+      27.678,
+      76.936,
+      7642,
+      false
+    ],
+    [
+      "Dohad, Gujarat, India",
+      "city",
+      22.833,
+      74.26,
+      118846,
+      false
+    ],
+    [
+      "Dohār, Dhaka Division, Bangladesh",
+      "city",
+      23.593,
+      90.143,
+      45543,
+      false
+    ],
+    [
+      "Dohazāri, Chittagong, Bangladesh",
+      "city",
+      22.164,
+      92.073,
+      40147,
+      false
+    ]
+  ],
+  [
+    [
+      "Bengaluru, Karnataka, India",
+      "city",
+      12.972,
+      77.594,
+      8495492,
+      false
+    ]
+  ],
+  [
+    [
+      "New Zealand",
+      "country",
+      -39.815,
+      174.384,
+      5438069,
+      false
+    ]
+  ],
+  [],
+  [
+    [
+      "Mexico",
+      "country",
+      20.681,
+      -99.594,
+      98149114,
+      false
+    ],
+    [
+      "Mexico, Central Luzon, Philippines",
+      "city",
+      15.065,
+      120.72,
+      43694,
+      false
+    ],
+    [
+      "Mexico, Missouri, United States",
+      "city",
+      39.17,
+      -91.883,
+      11660,
+      false
+    ],
+    [
+      "México, Mexico",
+      "region",
+      19.448,
+      -99.289,
+      12152510,
+      false
+    ],
+    [
+      "Mexico City, Mexico",
+      "city",
+      19.428,
+      -99.128,
+      12294193,
+      true
+    ],
+    [
+      "Mexico City, Mexico",
+      "region",
+      19.303,
+      -99.097,
+      19923168,
+      false
+    ],
+    [
+      "New Mexico, United States",
+      "region",
+      34.682,
+      -106.341,
+      1528746,
+      false
+    ],
+    [
+      "Nuevo México, Jalisco, Mexico",
+      "city",
+      20.757,
+      -103.443,
+      28135,
+      false
+    ]
+  ],
+  [
+    [
+      "Kolkata, West Bengal, India",
+      "city",
+      22.563,
+      88.363,
+      4631392,
+      false
+    ]
+  ],
+  [
+    [
+      "Côte-Saint-Luc, Quebec, Canada",
+      "city",
+      45.465,
+      -73.666,
+      31395,
+      false
+    ],
+    [
+      "Cotegipe, Bahia, Brazil",
+      "city",
+      -12.028,
+      -44.258,
+      13063,
+      false
+    ],
+    [
+      "Coteau-du-Lac, Quebec, Canada",
+      "city",
+      45.3,
+      -74.183,
+      7044,
+      false
+    ],
+    [
+      "Provence-Alpes-Côte d'Azur, France",
+      "region",
+      43.552,
+      5.828,
+      4946130,
+      false
+    ],
+    [
+      "Les Coteaux, Quebec, Canada",
+      "city",
+      45.283,
+      -74.233,
+      17396,
+      false
+    ],
+    [
+      "Le Coteau, Auvergne-Rhône-Alpes, France",
+      "city",
+      46.019,
+      4.092,
+      7571,
+      false
+    ],
+    [
+      "Barão de Cotegipe, Rio Grande do Sul, Brazil",
+      "city",
+      -27.621,
+      -52.38,
+      7144,
+      false
+    ],
+    [
+      "Marsannay-la-Côte, Bourgogne-Franche-Comté, France",
+      "city",
+      47.271,
+      4.989,
+      5181,
+      false
+    ]
+  ],
+  [
+    [
+      "O'Fallon, Missouri, United States",
+      "city",
+      38.811,
+      -90.7,
+      85040,
+      false
+    ],
+    [
+      "O'Fallon, Illinois, United States",
+      "city",
+      38.592,
+      -89.911,
+      29002,
+      false
+    ]
+  ],
+  [
+    [
+      "The Netherlands",
+      "country",
+      52.097,
+      5.374,
+      14855419,
+      false
+    ],
+    [
+      "The Bronx, New York, United States",
+      "city",
+      40.85,
+      -73.866,
+      1385108,
+      false
+    ],
+    [
+      "The Marches, Italy",
+      "region",
+      43.387,
+      13.37,
+      826991,
+      false
+    ],
+    [
+      "Thembisa, Gauteng, South Africa",
+      "city",
+      -25.996,
+      28.227,
+      511655,
+      false
+    ],
+    [
+      "The Hague, South Holland, The Netherlands",
+      "city",
+      52.077,
+      4.299,
+      474292,
+      false
+    ],
+    [
+      "Thessaly, Greece",
+      "region",
+      39.515,
+      22.403,
+      447489,
+      false
+    ],
+    [
+      "Thessaloníki, Central Macedonia, Greece",
+      "city",
+      40.641,
+      22.935,
+      317778,
+      false
+    ],
+    [
+      "Thenali, Andhra Pradesh, India",
+      "city",
+      16.243,
+      80.64,
+      164937,
+      false
+    ]
+  ],
+  [
+    [
+      "Tirana, Albania",
+      "city",
+      41.327,
+      19.819,
+      418495,
+      true
+    ],
+    [
+      "Tirana, Albania",
+      "region",
+      41.268,
+      19.734,
+      486548,
+      false
+    ]
+  ],
+  [
+    [
+      "Delhi, India",
+      "city",
+      28.652,
+      77.231,
+      11034555,
+      false
+    ],
+    [
+      "Delhi, California, United States",
+      "city",
+      37.432,
+      -120.779,
+      10755,
+      false
+    ],
+    [
+      "Delhi, Ontario, Canada",
+      "city",
+      42.85,
+      -80.5,
+      5344,
+      false
+    ],
+    [
+      "Delhi, India",
+      "region",
+      28.649,
+      77.144,
+      17803300,
+      false
+    ],
+    [
+      "Delhi Cantonment, Delhi, India",
+      "city",
+      28.6,
+      77.133,
+      110351,
+      false
+    ],
+    [
+      "Delhi Hills, Ohio, United States",
+      "city",
+      39.093,
+      -84.613,
+      5259,
+      false
+    ],
+    [
+      "New Delhi, Delhi, India",
+      "city",
+      28.621,
+      77.215,
+      317797,
+      true
+    ]
+  ],
+  [
+    [
+      "Buda, Texas, United States",
+      "city",
+      30.085,
+      -97.84,
+      13705,
+      false
+    ],
+    [
+      "Budapest, Hungary",
+      "city",
+      47.498,
+      19.04,
+      1741041,
+      true
+    ],
+    [
+      "Budapest, Hungary",
+      "region",
+      47.498,
+      19.04,
+      1741041,
+      false
+    ],
+    [
+      "Budaun, Uttar Pradesh, India",
+      "city",
+      28.038,
+      79.127,
+      161555,
+      false
+    ],
+    [
+      "Budaka, Eastern Region, Uganda",
+      "city",
+      1.004,
+      33.926,
+      29100,
+      false
+    ],
+    [
+      "Budaörs, Pest County, Hungary",
+      "city",
+      47.462,
+      18.958,
+      25089,
+      false
+    ],
+    [
+      "Budai, Taiwan",
+      "city",
+      23.378,
+      120.162,
+      19268,
+      false
+    ],
+    [
+      "Budadiri, Eastern Region, Uganda",
+      "city",
+      1.148,
+      34.326,
+      19200,
+      false
+    ]
+  ],
+  [
+    [
+      "Tokyo, Japan",
+      "city",
+      35.69,
+      139.692,
+      9733276,
+      true
+    ],
+    [
+      "Tokyo, Japan",
+      "region",
+      35.672,
+      139.597,
+      16796972,
+      false
+    ],
+    [
+      "Nishi-Tokyo-shi, Tokyo, Japan",
+      "city",
+      35.725,
+      139.538,
+      207388,
+      false
+    ]
+  ],
+  [
+    [
+      "Taipei, Taiwan",
+      "city",
+      25.053,
+      121.526,
+      7871900,
+      true
+    ],
+    [
+      "Taipei, Taiwan",
+      "region",
+      25.045,
+      121.513,
+      5388779,
+      false
+    ],
+    [
+      "New Taipei City, Taipei, Taiwan",
+      "city",
+      25.062,
+      121.457,
+      4004367,
+      false
+    ]
+  ],
+  [
+    [
+      "Rio de Janeiro, Brazil",
+      "city",
+      -22.906,
+      -43.182,
+      6747815,
+      false
+    ],
+    [
+      "Rio de Janeiro, Brazil",
+      "region",
+      -22.39,
+      -42.887,
+      17201893,
+      false
+    ]
+  ],
+  [
+    "Tokyo, Japan",
+    "city",
+    35.69,
+    139.692,
+    9733276,
+    true
+  ],
+  [
+    "Lyon, Auvergne-Rhône-Alpes, France",
+    "city",
+    45.749,
+    4.848,
+    520774,
+    false
+  ],
+  [
+    "Franconia, Virginia, United States",
+    "city",
+    38.782,
+    -77.146,
+    18245,
+    false
+  ],
+  [
+    "Paris, Île-de-France, France",
+    "city",
+    48.853,
+    2.349,
+    2138551,
+    true
+  ],
+  null,
+  null,
+  [
+    "New York City, New York, United States",
+    "city",
+    40.714,
+    -74.006,
+    8804190,
+    false
+  ],
+  [
+    "London, England, United Kingdom",
+    "city",
+    51.509,
+    -0.126,
+    8961989,
+    true
+  ],
+  null,
+  null,
+  null,
+  [
+    [
+      "Springfield, Missouri, United States",
+      "city",
+      37.215,
+      -93.298,
+      170188,
+      false
+    ],
+    [
+      "Springfield, Massachusetts, United States",
+      "city",
+      42.101,
+      -72.59,
+      154341,
+      false
+    ],
+    [
+      "Springfield, Illinois, United States",
+      "city",
+      39.802,
+      -89.644,
+      114394,
+      false
+    ],
+    [
+      "Springfield, Oregon, United States",
+      "city",
+      44.046,
+      -123.022,
+      60870,
+      false
+    ],
+    [
+      "Springfield, Ohio, United States",
+      "city",
+      39.924,
+      -83.809,
+      59680,
+      false
+    ],
+    [
+      "Springfield, Virginia, United States",
+      "city",
+      38.789,
+      -77.187,
+      30484,
+      false
+    ],
+    [
+      "Springfield, Pennsylvania, United States",
+      "city",
+      39.931,
+      -75.32,
+      23363,
+      false
+    ],
+    [
+      "Springfield, Tennessee, United States",
+      "city",
+      36.509,
+      -86.885,
+      16808,
+      false
+    ],
+    [
+      "Springfield, New Jersey, United States",
+      "city",
+      40.705,
+      -74.317,
+      14429,
+      false
+    ],
+    [
+      "Springfield, Florida, United States",
+      "city",
+      30.153,
+      -85.611,
+      9442,
+      false
+    ],
+    [
+      "Springfield, Michigan, United States",
+      "city",
+      42.326,
+      -85.239,
+      5192,
+      false
+    ]
+  ],
+  [
+    [
+      "London, England, United Kingdom",
+      "city",
+      51.509,
+      -0.126,
+      8961989,
+      true
+    ],
+    [
+      "London, Ontario, Canada",
+      "city",
+      42.983,
+      -81.233,
+      422324,
+      false
+    ],
+    [
+      "London, Ohio, United States",
+      "city",
+      39.886,
+      -83.448,
+      10060,
+      false
+    ],
+    [
+      "London, Kentucky, United States",
+      "city",
+      37.129,
+      -84.083,
+      8126,
+      false
+    ]
+  ],
+  [
+    [
+      "Paris, Ontario, Canada",
+      "city",
+      43.2,
+      -80.383,
+      12310,
+      false
+    ]
+  ],
+  [
+    [
+      "Berlin, State of Berlin, Germany",
+      "city",
+      52.524,
+      13.411,
+      3426354,
+      true
+    ]
+  ],
+  [
+    [
+      "Lisbon, Portugal",
+      "region",
+      38.821,
+      -9.208,
+      2643672,
+      false
+    ],
+    [
+      "Lisbon, Portugal",
+      "city",
+      38.725,
+      -9.15,
+      517802,
+      true
+    ],
+    [
+      "Lisbon, Maine, United States",
+      "city",
+      44.031,
+      -70.104,
+      9392,
+      false
+    ]
+  ],
+  [],
+  [
+    [
+      "Tokyo, Japan",
+      "region",
+      35.672,
+      139.597,
+      16796972,
+      false
+    ],
+    [
+      "Tokyo, Japan",
+      "city",
+      35.69,
+      139.692,
+      9733276,
+      true
+    ]
+  ]
+]
