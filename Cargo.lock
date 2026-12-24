@@ -517,6 +517,7 @@ dependencies = [
 name = "osiris-supervisor"
 version = "0.1.0"
 dependencies = [
+ "base64",
  "fontdue",
  "form_urlencoded",
  "minifb",

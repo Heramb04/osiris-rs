@@ -11,6 +11,8 @@ mod images;
 mod interface;
 #[path = "local/regions.rs"]
 mod regions;
+#[path = "local/sources.rs"]
+mod sources;
 use catalog::{Catalog, Query};
 use feeds::Feeds;
 use osiris_supervisor::providers::{health, timestamp};
@@ -38,6 +40,7 @@ struct App {
     dashboard: dashboard::Dashboard,
     ui: Option<interface::Interface>,
     feeds: Feeds,
+    sources: Option<sources::Service>,
     pictures: Option<images::Pictures>,
     catalog: Option<Catalog>,
     start: Instant,
@@ -202,6 +205,10 @@ impl App {
             "/" => (200, HTML, self.page(&q)),
             "/api/health" => send(health(now(), self.start.elapsed().as_secs())),
             "/api/health/feeds" => (200, JSON, self.feeds.report().to_string()),
+            "/api/cctv/sources" => match &self.sources {
+                Some(service) => (200, JSON, service.report().to_string()),
+                None => error(503, "Camera lookups disabled"),
+            },
             "/api/cctv/providers" => match &self.pictures {
                 Some(p) => (200, JSON, p.report().to_string()),
                 None => error(503, "Picture lookups disabled"),
@@ -278,6 +285,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ui,
         feeds,
         catalog,
+        sources: pictures.then(sources::Service::new),
         pictures: pictures.then(images::Pictures::new),
         start,
         port,
@@ -297,6 +305,16 @@ fn serve(server: &Server, app: &App) {
             Err(e) => e,
             Ok(()) => {
                 let path = req.url().split('?').next().unwrap_or_default();
+                let publisher = match path {
+                    "/api/cctv/stream" => Some("stream"),
+                    "/api/cctv/texas/snapshot" => Some("texas"),
+                    "/api/cctv/budapest/picture" => Some("budapest"),
+                    _ => None,
+                };
+                if let Some(kind) = publisher {
+                    sources::dispatch(app.sources.as_ref(), kind, req);
+                    continue;
+                }
                 if let Some(ui) = &app.ui {
                     if !path.starts_with("/api/") || path == "/api/basemap/style" {
                         if let Some(reply) = ui.response(&req) {

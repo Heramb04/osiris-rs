@@ -69,6 +69,8 @@ def test():
         for path in ['cctv','rain','earthquakes','radar','space-weather','weather']:
             assert get('/api/'+path,503)['error']
         get('/api/cctv/andorra?img=cam.gif',503)
+        for route in ['stream','texas/snapshot','budapest/picture','sources']:
+            get('/api/cctv/'+route,503)
         get('/api/../health',404)
         get('/api/health',405,'POST')
         get('/',403,Host='unknown.test')
@@ -106,6 +108,9 @@ def test():
         snapshot['regions']['uk'][0]['feed_url']='/api/cctv/andorra?img=cam.gif'
         file.write_text(json.dumps(snapshot))
         with server('--pictures','--catalog',file) as (get,_):
+            for route in ['stream?src=unknown','texas/snapshot?district=bad&id=10','budapest/picture?id=invalid']:
+                get('/api/cctv/'+route,400)
+            assert get('/api/cctv/sources')['checks']==[]
             assert 'View picture' in get('/')
             assert 'Published loop' in get('/?picture=%2Fapi%2Fcctv%2Fandorra%3Fimg%3Dcam.gif')
             assert '<img' not in get('/?picture=https://example.invalid/')
