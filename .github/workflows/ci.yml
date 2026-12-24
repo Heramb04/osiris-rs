@@ -87,3 +87,8 @@ jobs:
           target/release/osiris-desktop --search 'zoom into Tokyo' --render target/tokyo.png | grep '35.690 139.692'
           test -s target/tokyo.png
           timeout 30s xvfb-run -a target/release/osiris-desktop --window-test
+      - name: Verify media rules and moving frames on a generated test pattern
+        run: |
+          cargo build --locked --release --example media
+          python3 bench/media.py audit
+          OSIRIS_REQUIRE_DECODER=1 cargo test --locked --features desktop --bin osiris-desktop decoder_advances_and_is_reaped

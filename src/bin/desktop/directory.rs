@@ -2,6 +2,7 @@ use osiris_supervisor::catalogue::{Camera, Point};
 use serde_json::{Value as V, value::RawValue};
 use std::{collections::HashMap, fs::File, io::Read};
 pub struct Marker {
+    pub stream: Option<String>,
     pub lat: f64,
     pub lng: f64,
     pub name: String,
@@ -63,7 +64,15 @@ pub fn read(file: &str) -> Result<Vec<Marker>, Box<dyn std::error::Error>> {
                 .chars()
                 .take(120)
                 .collect();
+            let stream = osiris_supervisor::media::preview(
+                v["stream_type"].as_str(),
+                v["feed_url"].as_str(),
+                v["stream_url"].as_str(),
+            )
+            .filter(|m| m.kind == "hls" && super::playback::allowed(m.url))
+            .map(|m| m.url.to_string());
             out.push(Marker {
+                stream,
                 lat,
                 lng,
                 name: label,
