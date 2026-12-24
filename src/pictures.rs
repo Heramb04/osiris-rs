@@ -136,7 +136,7 @@ fn estonia(row: &V) -> Option<(String, String, u64)> {
         a["image_time"].as_u64()?.saturating_add(3 * HOUR),
     ))
 }
-fn japan(row: &V) -> Option<(String, String, u64)> {
+fn japan(row: &V, now: u64) -> Option<(String, String, u64)> {
     let id = row["doro_gazo_joho_kanri_id"].as_str()?;
     let xy = &row["gis_point"];
     let coord = |v: &V| v.as_f64().or_else(|| v.as_str()?.parse().ok());
@@ -155,6 +155,9 @@ fn japan(row: &V) -> Option<(String, String, u64)> {
         }
         let (date, time) = shot["get_datetime"].as_str()?.split_once(' ')?;
         let t = parse_time(&format!("{date}T{time}+09:00"))?;
+        if now.saturating_sub(t) >= 3 * HOUR {
+            return None;
+        }
         Some((
             id.into(),
             format!("{JP}/img/doro_gazo/pc/{folder}/{file}"),
@@ -239,7 +242,7 @@ pub fn parse(name: &str, id: &str, input: &V, now: u64) -> Option<Index> {
                 .filter_map(V::as_object)
             {
                 for row in road.values() {
-                    add(japan(row))
+                    add(japan(row, now))
                 }
             }
         }
@@ -258,5 +261,38 @@ pub fn response(name: &str, id: &str, now: u64, index: Option<&Index>) -> V {
         Some(url) => json!({"status":302,"location":url,"error":null}),
         None if name == "andorra" => json!({"status":400,"location":null,"error":"unknown camera"}),
         None => json!({"status":404,"location":null,"error":"That camera has no current picture"}),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn japan_skips_stale_first_picture_and_preserves_working_second() {
+        let shot = |at: &str, folder: &str| json!({"file":format!("{folder}/s_81ABCD.jpg"),"kiki_jotai_cd":"1","get_datetime":at});
+        let row = json!({"gis_point":[138,35],"doro_gazo_joho_kanri_id":"81ABCD","fileList":[shot("2026-01-01 00:30:00","20260101003000"),shot("2026-01-01 03:00:00","20260101030000")]});
+        let now = parse_time("2026-01-01T03:30:00+09:00").unwrap();
+        assert!(
+            japan(&row, now)
+                .unwrap()
+                .1
+                .ends_with("20260101030000/81ABCD.jpg")
+        );
+    }
+    #[test]
+    fn no_arbitrary_destinations() {
+        for p in [
+            "../a.jpg",
+            "a/../../b.jpg",
+            "bad%2ffile.jpg",
+            "file.jpg?key",
+            "file.jpg\r\n",
+            "file.jpg#hash",
+        ] {
+            assert!(!path_safe(p));
+        }
+        assert!(source("japan-roads", "x€test").is_none());
+        assert!(source("singapore", "1/2").is_none());
+        assert!(source("chile", "34567").is_none());
     }
 }

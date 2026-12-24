@@ -3,6 +3,8 @@
 mod catalog;
 #[path = "local/feeds.rs"]
 mod feeds;
+#[path = "local/images.rs"]
+mod images;
 #[path = "local/regions.rs"]
 mod regions;
 use catalog::{Catalog, Query};
@@ -30,6 +32,7 @@ fn escape(s: &str) -> String {
 }
 struct App {
     feeds: Feeds,
+    pictures: Option<images::Pictures>,
     catalog: Option<Catalog>,
     start: Instant,
     port: u16,
@@ -59,6 +62,8 @@ impl App {
             "<strong>{}</strong> · {} UTC · <a href='/'>Refresh</a></header>",
             if self.feeds.live {
                 "Public feeds enabled"
+            } else if self.pictures.is_some() {
+                "Camera lookups enabled"
             } else {
                 "Offline"
             },
@@ -96,7 +101,39 @@ impl App {
         }
         out.push_str("<h2 id='cameras'>Camera directory</h2>");
         if let Some(c) = &self.catalog {
-            c.browse(q, &mut out)
+            if let Some(pictures) = &self.pictures {
+                out.push_str(
+                    "<p>Picture lookups enabled · Opening a picture contacts its publisher.</p>",
+                );
+                out.push_str("<p><a href='/api/cctv/providers'>Last picture lookups</a> · Link resolution only</p>");
+                for item in pictures.report()["checks"].as_array().unwrap() {
+                    if item["state"] != "unchecked" {
+                        let _ = write!(
+                            out,
+                            "<p>{} · {} · {}</p>",
+                            escape(string(&item["name"])),
+                            escape(string(&item["state"])),
+                            timestamp(item["at"].as_u64().unwrap_or_default())
+                        );
+                    }
+                }
+                if let Some(path) = q.get("picture") {
+                    if let Some(link) = images::picture_route(&json!({"feed_url":path})) {
+                        let label = if link.contains("/andorra?") {
+                            "Published loop"
+                        } else {
+                            "Current snapshot"
+                        };
+                        let _ = write!(
+                            out,
+                            "<figure><figcaption>{label} · <a href='{}'>Check source</a></figcaption><img src='{}' alt='No current image returned' style='width:100%;max-width:850px'></figure>",
+                            escape(&link),
+                            escape(&link)
+                        );
+                    }
+                }
+            }
+            c.browse(q, &mut out, self.pictures.is_some())
         } else {
             out.push_str(
                 "<p>Select a saved catalogue with <code>--catalog FILE</code> at launch.</p>",
@@ -141,6 +178,10 @@ impl App {
             "/" => (200, HTML, self.page(&q)),
             "/api/health" => send(health(now(), self.start.elapsed().as_secs())),
             "/api/health/feeds" => (200, JSON, self.feeds.report().to_string()),
+            "/api/cctv/providers" => match &self.pictures {
+                Some(p) => (200, JSON, p.report().to_string()),
+                None => error(503, "Picture lookups disabled"),
+            },
             "/api/cctv" => match &self.catalog {
                 None => error(503, "No saved catalogue selected"),
                 Some(c) => {
@@ -148,6 +189,18 @@ impl App {
                     (code, JSON, body)
                 }
             },
+            _ if path
+                .strip_prefix("/api/cctv/")
+                .is_some_and(|s| osiris_supervisor::pictures::NAMES.contains(&s)) =>
+            {
+                match &self.pictures {
+                    Some(pictures) => pictures.route(&path["/api/cctv/".len()..], &q),
+                    None => error(
+                        503,
+                        "Start with --pictures to enable requests to camera publishers",
+                    ),
+                }
+            }
             _ => match path.strip_prefix("/api/") {
                 Some(id) if feeds::ACTIVE.contains(&id) => send(self.feeds.reply(id)),
                 _ => error(404, "Unknown route"),
@@ -159,16 +212,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let start = Instant::now();
     let mut port = 4317u16;
     let mut live = false;
+    let mut pictures = false;
     let mut file = None;
     let mut args = std::env::args().skip(1);
     while let Some(key) = args.next() {
         match key.as_str() {
             "--port" => port = args.next().ok_or("missing port")?.parse()?,
             "--live" => live = true,
+            "--pictures" => pictures = true,
             "--catalog" => file = Some(args.next().ok_or("missing catalogue")?),
             "-h" | "--help" => {
                 println!(
-                    "osiris-local [--port PORT] [--catalog FILE] [--live]\nOffline by default. --live contacts USGS, NOAA, RainViewer and IODA."
+                    "osiris-local [--port PORT] [--catalog FILE] [--live] [--pictures]\nOffline by default. --live contacts USGS, NOAA, RainViewer and IODA. --pictures enables camera publishers on request."
                 );
                 return Ok(());
             }
@@ -186,28 +241,50 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app = App {
         feeds,
         catalog,
+        pictures: pictures.then(images::Pictures::new),
         start,
         port,
     };
     println!("LISTEN http://127.0.0.1:{port}");
     std::io::stdout().flush()?;
+    std::thread::scope(|scope| {
+        for _ in 0..2 {
+            scope.spawn(|| serve(&server, &app));
+        }
+    });
+    Ok(())
+}
+fn serve(server: &Server, app: &App) {
     for req in server.incoming_requests() {
         let (code, kind, body) = app.route(&req);
-        let mut reply = Response::from_data(body.into_bytes()).with_status_code(code);
+        let mut reply = if code == 302 {
+            let Ok(location) = Header::from_bytes("Location", body.as_bytes()) else {
+                let _ = req.respond(Response::empty(502));
+                continue;
+            };
+            let mut redirect = Response::from_data(Vec::new())
+                .with_status_code(302)
+                .with_header(location);
+            if kind == "fallback" {
+                redirect.add_header(Header::from_bytes("X-Osiris-Picture", "last-known").unwrap())
+            }
+            redirect
+        } else {
+            Response::from_data(body.into_bytes()).with_status_code(code)
+        };
         for (key, value) in [
-            ("Content-Type", kind),
+            ("Content-Type", if code == 302 { JSON } else { kind }),
             ("Cache-Control", "no-store"),
             ("X-Content-Type-Options", "nosniff"),
             ("Cross-Origin-Resource-Policy", "same-origin"),
             ("Referrer-Policy", "no-referrer"),
             (
                 "Content-Security-Policy",
-                "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+                "default-src 'none'; img-src 'self' https://imgs.mobilitat.ad https://images.data.gov.sg https://www.tarktee.ee https://aipchile.dgac.gob.cl https://www.road-info-prvs.mlit.go.jp; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
             ),
         ] {
             reply.add_header(Header::from_bytes(key, value).expect("static HTTP header"));
         }
         let _ = req.respond(reply);
     }
-    Ok(())
 }

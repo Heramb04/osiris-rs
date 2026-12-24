@@ -188,7 +188,7 @@ impl Catalog {
         out.push_str(&body.to_string()[1..]);
         (200, out)
     }
-    pub fn browse(&self, q: &Query, out: &mut String) {
+    pub fn browse(&self, q: &Query, out: &mut String, pictures: bool) {
         let needle = q.get("q").map(|x| x.to_lowercase()).unwrap_or_default();
         let kind = q.get("format").map(String::as_str).unwrap_or("");
         let page = q
@@ -237,10 +237,29 @@ impl Catalog {
             if (page * 50..page * 50 + 50).contains(&count) {
                 let _ = write!(
                     out,
-                    "<li><b>{}</b> {}</li>",
+                    "<li><b>{}</b> {}",
                     row.format.to_uppercase(),
                     super::escape(&row.label)
                 );
+                if pictures {
+                    if let Ok(v) = serde_json::from_str::<V>(row.raw.get()) {
+                        if let Some(path) = super::images::picture_route(&v) {
+                            let mut link = form_urlencoded::Serializer::new(String::new());
+                            for (k, v) in q {
+                                if matches!(k.as_str(), "format" | "q" | "page") {
+                                    link.append_pair(k, v);
+                                }
+                            }
+                            link.append_pair("picture", &path);
+                            let _ = write!(
+                                out,
+                                " · <a href='?{}#cameras'>View picture</a>",
+                                super::escape(&link.finish())
+                            );
+                        }
+                    }
+                }
+                out.push_str("</li>");
             }
             count += 1;
         }
