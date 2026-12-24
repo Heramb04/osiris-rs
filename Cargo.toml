@@ -14,7 +14,7 @@ unsafe_code = "forbid"
 
 [dependencies]
 serde_json = { version = "1", features = ["raw_value"] }
-time = { version = "0.3", features = ["formatting"] }
+time = { version = "0.3", features = ["formatting","parsing"] }
 tiny_http = { version = "0.12", optional = true }
 ureq = { version = "3", optional = true, default-features = false, features = ["rustls", "gzip"] }
 form_urlencoded = { version = "1", optional = true }

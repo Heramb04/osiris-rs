@@ -320,3 +320,5 @@ pub mod guard;
 pub mod health;
 pub mod providers;
 pub mod service;
+
+pub mod pictures;
