@@ -76,3 +76,7 @@ jobs:
           python3 bench/native.py audit bench/results/010
           python3 bench/native.py audit bench/results/010/capped
           python3 bench/native_http.py
+      - name: Replay five current-picture providers without live requests
+        run: |
+          cargo build --locked --release --example pictures
+          python3 bench/pictures.py audit

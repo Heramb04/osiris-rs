@@ -29,6 +29,9 @@ def server(*args):
                 assert "frame-ancestors 'none'" in response.getheader('Content-Security-Policy')
                 assert response.getheader('Access-Control-Allow-Origin') is None
                 body = response.read()
+                if status==302:
+                    assert not body
+                    return response.getheader('Location')
                 if method == 'HEAD':
                     assert body == b''
                     return None
@@ -65,6 +68,7 @@ def test():
         assert len(checks) == 17 and all(row['state']=='off' for row in checks)
         for path in ['cctv','rain','earthquakes','radar','space-weather']:
             assert get('/api/'+path,503)['error']
+        get('/api/cctv/andorra?img=cam.gif',503)
         get('/api/../health',404)
         get('/api/health',405,'POST')
         get('/',403,Host='unknown.test')
@@ -99,6 +103,20 @@ def test():
             assert '1 matches' in get('/?format=jpg')
             for (lat,lng),expected in regions:
                 assert get(f'/api/cctv?lat={lat}&lng={lng}')['regions']==expected, (lat,lng)
+        snapshot['regions']['uk'][0]['feed_url']='/api/cctv/andorra?img=cam.gif'
+        file.write_text(json.dumps(snapshot))
+        with server('--pictures','--catalog',file) as (get,_):
+            assert 'View picture' in get('/')
+            assert 'Published loop' in get('/?picture=%2Fapi%2Fcctv%2Fandorra%3Fimg%3Dcam.gif')
+            assert '<img' not in get('/?picture=https://example.invalid/')
+            assert re.fullmatch(r'https://imgs[.]mobilitat[.]ad/prod/cam[.]gif[?]t=[0-9]+',
+                                get('/api/cctv/andorra?img=cam.gif',302))
+            checks=get('/api/cctv/providers')['checks']
+            assert len(checks)==5 and checks[0]['state']=='resolved' and checks[0]['good']>0
+            assert all(r['state']=='unchecked' for r in checks[1:])
+            get('/api/cctv/andorra?img=../x.gif',400)
+            for name in ['singapore','estonia','japan-roads','chile']:
+                get('/api/cctv/'+name+'?id=../1',404)
         snapshot['version']=1
         file.write_text(json.dumps(snapshot))
         with server('--catalog',file) as (get,_):
