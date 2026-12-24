@@ -322,3 +322,5 @@ pub mod providers;
 pub mod service;
 
 pub mod pictures;
+
+pub mod places;
