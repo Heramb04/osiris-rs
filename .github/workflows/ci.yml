@@ -88,6 +88,8 @@ jobs:
           python3 bench/weather.py audit
           cargo build --locked --release --features native --example sources
           python3 bench/sources.py audit
+          cargo build --locked --release --features native --example frames
+          python3 bench/frames.py audit
       - name: Replay five current-picture providers without live requests
         run: |
           cargo build --locked --release --example pictures

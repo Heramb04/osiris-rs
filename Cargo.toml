@@ -42,3 +42,7 @@ required-features = ["desktop"]
 [[example]]
 name = "sources"
 required-features = ["native"]
+
+[[example]]
+name = "frames"
+required-features = ["native"]

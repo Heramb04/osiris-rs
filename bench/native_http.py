@@ -69,7 +69,7 @@ def test():
         for path in ['cctv','rain','earthquakes','radar','space-weather','weather']:
             assert get('/api/'+path,503)['error']
         get('/api/cctv/andorra?img=cam.gif',503)
-        for route in ['stream','texas/snapshot','budapest/picture','sources']:
+        for route in ['stream','texas/snapshot','budapest/picture','sources','frame','proxy']:
             get('/api/cctv/'+route,503)
         get('/api/../health',404)
         get('/api/health',405,'POST')
@@ -111,6 +111,11 @@ def test():
             for route in ['stream?src=unknown','texas/snapshot?district=bad&id=10','budapest/picture?id=invalid']:
                 get('/api/cctv/'+route,400)
             assert get('/api/cctv/sources')['checks']==[]
+            get('/api/cctv/frame',400)
+            get('/api/cctv/frame?id=unknown',404)
+            get('/api/cctv/frame?id=12',422)
+            get('/api/cctv/proxy?url=https%3A%2F%2Ffl511.com%2Fnot-in-catalogue',404)
+            get('/api/cctv/proxy?url=http%3A%2F%2Flocalhost%2F',404)
             assert 'View picture' in get('/')
             assert 'Published loop' in get('/?picture=%2Fapi%2Fcctv%2Fandorra%3Fimg%3Dcam.gif')
             assert '<img' not in get('/?picture=https://example.invalid/')
