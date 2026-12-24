@@ -34,6 +34,16 @@ fn check_for(feed: Feed, v: &Value) -> Check {
             "no-ais" if feed == Feed::Maritime => {
                 Check::new(State::Off, "Needs an AIS key · ports remain available")
             }
+            "weather-partial" if feed == Feed::Weather => Check::new(
+                State::Partial,
+                format!(
+                    "{} records · Some weather providers unavailable",
+                    v["count"].as_u64().unwrap_or(0)
+                ),
+            ),
+            "weather-unavailable" if feed == Feed::Weather => {
+                Check::new(State::Down, "All weather providers unavailable")
+            }
             "incomplete-noaa" => Check::new(State::Partial, "Some NOAA products unavailable"),
             "off" => Check::new(State::Off, "Disabled in this runtime"),
             "timeout" => Check::new(State::Down, "Request timed out"),

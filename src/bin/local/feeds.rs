@@ -11,7 +11,7 @@ use std::{
     time::Duration,
 };
 
-pub const ACTIVE: [&str; 4] = ["earthquakes", "rain", "space-weather", "radar"];
+pub const ACTIVE: [&str; 5] = ["earthquakes", "rain", "space-weather", "radar", "weather"];
 #[derive(Default)]
 struct State {
     monitor: Monitor,
@@ -25,6 +25,17 @@ pub struct Feeds {
 
 fn urls(id: &str, at: u64) -> Vec<(&'static str, String)> {
     match id {
+        "weather" => vec![
+            (
+                "eonet",
+                "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=100".into(),
+            ),
+            (
+                "nws",
+                "https://api.weather.gov/alerts/active?status=actual&message_type=alert".into(),
+            ),
+            ("gdacs", "https://www.gdacs.org/xml/rss.xml".into()),
+        ],
         "earthquakes" => vec![(
             "main",
             "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson".into(),
@@ -61,8 +72,20 @@ fn urls(id: &str, at: u64) -> Vec<(&'static str, String)> {
     }
 }
 fn fetch(agent: &ureq::Agent, url: &str) -> Result<V, &'static str> {
+    let nws = url.starts_with("https://api.weather.gov/");
+    let rss = url == "https://www.gdacs.org/xml/rss.xml";
     let mut res = agent
         .get(url)
+        .header(
+            "Accept",
+            if nws {
+                "application/geo+json"
+            } else if rss {
+                "application/rss+xml, application/xml, text/xml"
+            } else {
+                "*/*"
+            },
+        )
         .header(
             "User-Agent",
             "Osiris-RS/0.1 (https://github.com/Heramb04/osiris-rs)",
@@ -85,7 +108,21 @@ fn fetch(agent: &ureq::Agent, url: &str) -> Result<V, &'static str> {
         .limit(4 * 1024 * 1024)
         .read_to_vec()
         .map_err(|_| "Read failed or body too large")?;
-    let body: V = serde_json::from_slice(&b).map_err(|_| "Invalid JSON")?;
+    let body: V = if rss {
+        let xml = String::from_utf8(b).map_err(|_| "Invalid RSS")?;
+        if !xml.contains("<rss") && !xml.contains("<item>") {
+            return Err("Invalid RSS");
+        }
+        V::String(xml)
+    } else {
+        let data: V = serde_json::from_slice(&b).map_err(|_| "Invalid JSON")?;
+        if (nws && !data["features"].is_array())
+            || (url.starts_with("https://eonet.gsfc.nasa.gov/") && !data["events"].is_array())
+        {
+            return Err("Missing weather records");
+        }
+        data
+    };
     let mut result = json!({"status":code});
     result["body"] = body;
     Ok(result)
@@ -143,6 +180,8 @@ fn sweep(
         }
         let data = if id == "cctv" {
             catalog.clone()
+        } else if id == "maritime" {
+            json!({"failure":"no-ais"})
         } else {
             json!({"failure":"off"})
         };
@@ -177,7 +216,16 @@ fn sweep(
         }
         let at = now();
         let reply = routes.get(id, &sources, at, 0);
-        let mut data = observation(id, &reply, id == "rain" && !routes.rain_fresh(at));
+        let stale =
+            (id == "rain" && !routes.rain_fresh(at)) || (id == "weather" && routes.weather_stale());
+        let mut data = observation(id, &reply, stale);
+        if id == "weather" && !errors.is_empty() && !stale {
+            data = if errors.len() == 3 {
+                json!({"failure":"weather-unavailable"})
+            } else {
+                json!({"failure":"weather-partial","count":reply["body"]["total"]})
+            };
+        }
         if !errors.is_empty() && id == "space-weather" && !data["kp"].is_null() {
             data = json!({"failure":"incomplete-noaa"})
         }
@@ -242,6 +290,9 @@ impl Feeds {
         let s = self.state.lock().unwrap();
         s.monitor.snapshot(now(), &s.failures)
     }
+    pub fn count(&self, id: &str) -> Option<u64> {
+        self.state.lock().unwrap().replies.get(id)?["body"]["total"].as_u64()
+    }
     pub fn reply(&self, id: &str) -> V {
         self.state.lock().unwrap().replies.get(id).cloned().unwrap_or_else(||json!({"status":503,"body":{"error":if self.live{"First refresh pending"}else{"Offline mode. Start with --live to contact public providers."}}}))
     }
@@ -282,6 +333,27 @@ mod tests {
         assert_eq!(calls, 2);
     }
     #[test]
+    fn weather_health_exposes_partial_and_total_outages() {
+        for (answer, want) in [(true, "partial"), (false, "down")] {
+            let state = Mutex::new(State::default());
+            sweep(
+                &state,
+                &json!({"failure":"off"}),
+                &mut Routes::default(),
+                |url| {
+                    if answer && url.contains("weather.gov") {
+                        Ok(json!({"status":200,"body":{"features":[]}}))
+                    } else {
+                        Err("Request timed out")
+                    }
+                },
+                true,
+            );
+            let report = state.lock().unwrap().monitor.snapshot(now(), &[]);
+            assert_eq!(report["checks"][2]["state"], want);
+        }
+    }
+    #[test]
     fn fixture_sweep() {
         let s = Mutex::new(State::default());
         let mut calls = 0;
@@ -302,7 +374,7 @@ mod tests {
             },
             true,
         );
-        assert_eq!(calls, 6);
+        assert_eq!(calls, 9);
         let feeds = Feeds {
             state: Arc::new(s),
             live: true,

@@ -85,6 +85,7 @@ jobs:
           python3 bench/native_http.py
           python3 bench/interface_http.py
           python3 bench/dashboard.py audit
+          python3 bench/weather.py audit
       - name: Replay five current-picture providers without live requests
         run: |
           cargo build --locked --release --example pictures

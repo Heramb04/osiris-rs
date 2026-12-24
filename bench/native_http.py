@@ -66,7 +66,7 @@ def test():
         get('/api/health', method='HEAD')
         checks = get('/api/health/feeds')['checks']
         assert len(checks) == 17 and all(row['state']=='off' for row in checks)
-        for path in ['cctv','rain','earthquakes','radar','space-weather']:
+        for path in ['cctv','rain','earthquakes','radar','space-weather','weather']:
             assert get('/api/'+path,503)['error']
         get('/api/cctv/andorra?img=cam.gif',503)
         get('/api/../health',404)

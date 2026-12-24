@@ -15,7 +15,7 @@ Use the loopback address printed at startup. The same address can be opened in a
 
 - `--online-ui` allows HTTPS map, image, frame, media and data requests from the browser. Providers can see the client IP and requests. Without it, online map tiles will be missing. Ordinary links still navigate when clicked.
 - `--catalog FILE` reads a saved catalogue. Camera availability depends on the provider and whether the original player needs a server endpoint.
-- `--live` opts into the four server-side providers described in [local.md](local.md). `--pictures` enables the supported publisher lookups. These options are independent of the browser network policy.
+- `--live` opts into the server-side providers described in [local.md](local.md). `--pictures` enables the supported publisher lookups. These options are independent of the browser network policy.
 
 The Rust host streams the original HTML, React navigation responses, scripts, stylesheets, fonts, workers, icons and model files without injecting a toolbar or rewriting components. The basemap style follows the original deployment without a custom tile server. The dashboard starts with its original globe view and handles the 2D switch itself. Startup, rendering, layer controls and panels still execute the original client JavaScript. An available menu does not imply its service is implemented. Missing API routes return explicit errors. There is no catch-all forwarding to another service.
 
