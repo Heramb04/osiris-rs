@@ -22,6 +22,10 @@ Run one command and open the printed loopback URL. Stop with Ctrl+C. The default
 | GET or HEAD | Purpose |
 | --- | --- |
 | / | Server-rendered status, last successful checks, provider errors and camera search with 50 results per page |
+| /api/live-news | Original 15 broadcaster records and embedding flags. No stream verification |
+| /api/maritime | Ports and chokepoints without AIS data. Zero ship counts mean no observations |
+| /api/cloudflare-radar?probe=1 | Reports the absence of a token integration |
+| /api/stats | Counts saved cameras. Other counts are zero while those inputs are unavailable |
 | /api/health | Process uptime and capabilities |
 | /api/health/feeds | 17 status rows, including disabled features and recent provider errors |
 | /api/earthquakes, /api/space-weather, /api/rain, /api/radar | Latest refresh of the corresponding public data |
