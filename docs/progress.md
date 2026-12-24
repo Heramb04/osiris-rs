@@ -18,6 +18,7 @@ Keep entries in merge order. Preserve raw measurements under `bench/results`. Re
 | 2026-12-24 | [Desktop HLS player, issue #27](https://github.com/Heramb04/osiris-rs/issues/27) | [144 matched media decisions](../bench/results/013/README.md), changing frames and decoder cleanup | Restricted public HLS subset, one software-decoded stream |
 | 2026-12-24 | [Original dashboard host, issue #30](https://github.com/Heramb04/osiris-rs/issues/30) | [115 identical response bodies and one matching map style](../bench/results/015/README.md), 34 measured controls, 10 layer groups | Original browser runtime remains. Data routes are incomplete. Screenshots have small timing differences |
 | 2026-12-24 | [Keyless dashboard data, issue #32](https://github.com/Heramb04/osiris-rs/issues/32) | [Five response checks](../bench/results/016/README.md), directory fields and snapshot expiry | Static ports and broadcaster directory only. Other counts remain unavailable. Radar token setup hint differs |
+| 2026-12-24 | [Weather alerts, issue #34](https://github.com/Heramb04/osiris-rs/issues/34) | [12 responses matched](../bench/results/017/README.md), 3 live providers answered, outage and recovery checks | Weather uses the shared five-minute refresh loop. Availability varies |
 
 ## Next acceptance gates
 

@@ -1,4 +1,5 @@
 //! Provider response transformations. Upstream I/O is isolated in the executable.
+mod weather;
 use serde_json::{Value as V, json};
 use std::sync::LazyLock;
 use time::OffsetDateTime;
@@ -232,14 +233,19 @@ fn rain_body(input: &V) -> Option<V> {
 
 #[derive(Default)]
 pub struct Routes {
+    weather: weather::Weather,
     rain: Option<(u64, V)>,
 }
 impl Routes {
+    pub fn weather_stale(&self) -> bool {
+        self.weather.stale
+    }
     pub fn rain_fresh(&self, now: u64) -> bool {
         self.rain.as_ref().is_some_and(|(until, _)| *until >= now)
     }
     pub fn get(&mut self, path: &str, sources: &V, now: u64, uptime: u64) -> V {
         match path {
+            "weather" => self.weather.get(sources, now),
             "health" => health(now, uptime),
             "earthquakes" => earthquakes(&sources["main"], now),
             "radar" => outages(&sources["main"], now),

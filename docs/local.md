@@ -13,7 +13,7 @@ Run one command and open the printed loopback URL. Stop with Ctrl+C. The default
 ## Network and data
 
 * Offline mode needs no upstream connection. Missing feeds are labelled off, and requesting a disabled provider returns HTTP 503. Camera requests require the separate picture switch.
-* `--live` requests earthquake data from USGS, Kp, flares and alerts from NOAA, rain radar metadata from RainViewer and country outages from Georgia Tech IODA. Providers can see the network address. Refreshes start every five minutes on a single worker. Each request has a 12-second deadline, a 4 MiB body limit, HTTPS only and no redirect following. Connection errors, timeouts and HTTP 502–504 get one retry after 750 ms. A failed refresh can leave earlier rain frames available with a stale status.
+* `--live` requests earthquake data from USGS, Kp, flares and alerts from NOAA, rain radar metadata from RainViewer country outages from Georgia Tech IODA and weather alerts from NASA EONET, NOAA/NWS and GDACS. Providers can see the network address. Refreshes start every five minutes on a single worker. Each request has a 12-second deadline, a 4 MiB body limit, HTTPS only and no redirect following. Connection errors, timeouts and HTTP 502–504 get one retry after 750 ms. A failed refresh can leave earlier rain frames available with a stale status.
 * `--catalog` reads a trusted version 1 or 2 snapshot once, up to 32 MiB and 200,000 items. Version 1 omits the five invalidated legacy regions. Catalogue time always reflects the saved snapshot. It says nothing about current stream availability. Format filters classify recorded metadata. HLS and MJPEG indicate possible moving video. Supported publishers can be opened with the picture switch below.
 * Requests are restricted to loopback with host and origin checks. No CORS permission is granted. The server has no local authentication. Other processes on this computer can read responses including camera URLs. Use a public-feed catalogue without credentials. Do not expose this port beyond loopback.
 
@@ -25,9 +25,10 @@ Run one command and open the printed loopback URL. Stop with Ctrl+C. The default
 | /api/live-news | Original 15 broadcaster records and embedding flags. No stream verification |
 | /api/maritime | Ports and chokepoints without AIS data. Zero ship counts mean no observations |
 | /api/cloudflare-radar?probe=1 | Reports the absence of a token integration |
-| /api/stats | Counts saved cameras. Other counts are zero while those inputs are unavailable |
+| /api/stats | Counts saved cameras and weather alerts. Other counts are zero while those inputs are unavailable |
 | /api/health | Process uptime and capabilities |
 | /api/health/feeds | 17 status rows, including disabled features and recent provider errors |
+| /api/weather | Weather events with severity, source and map geometry. Check Feeds for stale or incomplete data |
 | /api/earthquakes, /api/space-weather, /api/rain, /api/radar | Latest refresh of the corresponding public data |
 | /api/cctv?summary=1 | Saved camera count, region keys, missing regions and timestamp |
 | /api/cctv?region=uk,france | Original rows for the selected regions. Omit the region to read all rows |
@@ -50,3 +51,8 @@ Use `--pictures --catalog /path/to/cctv-catalog.json` to enable **View picture**
 | providers | None | Last link resolution for each publisher |
 
 The first five routes issue a 302 to a fixed publisher when a link is available. The lookups reject unrecognized IDs and paths. Only HTTPS is used, with a 15-second deadline, a 6 MiB catalogue/page limit and no upstream redirects. The cache holds at most 128 entries and budgets 12 MiB of estimated link data. One network lookup can run at once. An overlapping lookup can receive HTTP 503 while a second request thread remains available for health and search. An unavailable publisher returns HTTP 502 unless an unexpired fallback exists. That redirect is marked with `X-Osiris-Picture: last-known`. An expired or missing frame has no redirect. The console reports the last link lookup separately from camera counts. A resolved link does not guarantee a successful image download or moving video.
+
+
+## Weather refresh
+
+The live worker queries three fixed weather sources in order, sharing the five-minute feed sweep. The original handler uses a three-minute cache when polled more often. The Rust route keeps the last nonempty event set after a failed or empty update. The monitor distinguishes partial coverage, a failed cold start and reuse of an older response. A 200 from the data route alone does not establish freshness. Coordinates outside the geographic range are discarded. Input is bounded to 4 MiB per source, 10,000 rows per JSON source and 5,000 RSS items.

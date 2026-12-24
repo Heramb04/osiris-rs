@@ -1,0 +1,616 @@
+[
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [],
+      "total": 0,
+      "timestamp": "2027-01-15T08:03:01.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [],
+      "total": 0,
+      "timestamp": "2027-01-15T08:06:02.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [
+        {
+          "id": "eonet-0",
+          "title": "Sample",
+          "category": "severeStorms",
+          "type": "Severe Storm",
+          "icon": "cyclone",
+          "severity": "high",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-3",
+          "title": "Sample",
+          "category": "volcanoes",
+          "type": "Volcano Eruption",
+          "icon": "volcano",
+          "severity": "high",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-4",
+          "title": "Sample",
+          "category": "seaIce",
+          "type": "Iceberg / Sea Ice",
+          "icon": "ice",
+          "severity": "medium",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-5",
+          "title": "Sample",
+          "category": "other",
+          "type": "Other",
+          "icon": "alert",
+          "severity": "low",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        }
+      ],
+      "total": 4,
+      "timestamp": "2027-01-15T08:09:03.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [
+        {
+          "id": "eonet-0",
+          "title": "Sample",
+          "category": "severeStorms",
+          "type": "Severe Storm",
+          "icon": "cyclone",
+          "severity": "high",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-3",
+          "title": "Sample",
+          "category": "volcanoes",
+          "type": "Volcano Eruption",
+          "icon": "volcano",
+          "severity": "high",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-4",
+          "title": "Sample",
+          "category": "seaIce",
+          "type": "Iceberg / Sea Ice",
+          "icon": "ice",
+          "severity": "medium",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-5",
+          "title": "Sample",
+          "category": "other",
+          "type": "Other",
+          "icon": "alert",
+          "severity": "low",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        }
+      ],
+      "total": 4,
+      "timestamp": "2027-01-15T08:09:04.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [
+        {
+          "id": "eonet-0",
+          "title": "Sample",
+          "category": "severeStorms",
+          "type": "Severe Storm",
+          "icon": "cyclone",
+          "severity": "high",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-3",
+          "title": "Sample",
+          "category": "volcanoes",
+          "type": "Volcano Eruption",
+          "icon": "volcano",
+          "severity": "high",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-4",
+          "title": "Sample",
+          "category": "seaIce",
+          "type": "Iceberg / Sea Ice",
+          "icon": "ice",
+          "severity": "medium",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-5",
+          "title": "Sample",
+          "category": "other",
+          "type": "Other",
+          "icon": "alert",
+          "severity": "low",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        }
+      ],
+      "total": 4,
+      "timestamp": "2027-01-15T08:12:05.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [
+        {
+          "id": "eonet-0",
+          "title": "Sample",
+          "category": "severeStorms",
+          "type": "Severe Storm",
+          "icon": "cyclone",
+          "severity": "high",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-3",
+          "title": "Sample",
+          "category": "volcanoes",
+          "type": "Volcano Eruption",
+          "icon": "volcano",
+          "severity": "high",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-4",
+          "title": "Sample",
+          "category": "seaIce",
+          "type": "Iceberg / Sea Ice",
+          "icon": "ice",
+          "severity": "medium",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "eonet-5",
+          "title": "Sample",
+          "category": "other",
+          "type": "Other",
+          "icon": "alert",
+          "severity": "low",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        }
+      ],
+      "total": 4,
+      "timestamp": "2027-01-15T08:12:07.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [
+        {
+          "id": "nws-Point",
+          "title": "Headline",
+          "category": "weatherAlerts",
+          "type": "Storm",
+          "icon": "weather",
+          "severity": "high",
+          "lat": 2,
+          "lng": 1,
+          "date": "start",
+          "expires": "end",
+          "area": "Region",
+          "source": "https://example.org/alert",
+          "provider": "NOAA/NWS",
+          "levelText": "Extreme",
+          "urgency": "Future",
+          "certainty": "Possible",
+          "issuer": "Station"
+        },
+        {
+          "id": "nws-Polygon",
+          "title": "Headline",
+          "category": "weatherAlerts",
+          "type": "Storm",
+          "icon": "weather",
+          "severity": "medium",
+          "lat": 6,
+          "lng": 4,
+          "date": "start",
+          "expires": "end",
+          "area": "Region",
+          "source": "https://example.org/alert",
+          "provider": "NOAA/NWS",
+          "levelText": "Moderate",
+          "urgency": "Future",
+          "certainty": "Possible",
+          "issuer": "Station"
+        },
+        {
+          "id": "nws-MultiPolygon",
+          "title": "Headline",
+          "category": "weatherAlerts",
+          "type": "Storm",
+          "icon": "weather",
+          "severity": "low",
+          "lat": 1.5,
+          "lng": 1.5,
+          "date": "start",
+          "expires": "end",
+          "area": "Region",
+          "source": "https://example.org/alert",
+          "provider": "NOAA/NWS",
+          "levelText": "Minor",
+          "urgency": "Future",
+          "certainty": "Possible",
+          "issuer": "Station"
+        },
+        {
+          "id": "nws-3",
+          "title": "NWS Weather Alert",
+          "category": "weatherAlerts",
+          "type": "Weather Alert",
+          "icon": "weather",
+          "severity": "low",
+          "lat": 3,
+          "lng": -2,
+          "source": "https://api.weather.gov/alerts/active",
+          "provider": "NOAA/NWS"
+        }
+      ],
+      "total": 4,
+      "timestamp": "2027-01-15T08:15:08.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [
+        {
+          "id": "gdacs-TC-42-2",
+          "title": "Alert & <test>",
+          "category": "gdacs",
+          "type": "Tropical Cyclone",
+          "icon": "cyclone",
+          "severity": "high",
+          "lat": -22.5,
+          "lng": 120,
+          "date": "today",
+          "area": "Test",
+          "source": "https://example.org/?a=1&b=2",
+          "provider": "GDACS",
+          "levelText": "RED",
+          "impact": "12",
+          "population": "1200"
+        },
+        {
+          "id": "gdacs-FL-42-2",
+          "title": "Alert & <test>",
+          "category": "gdacs",
+          "type": "Flood",
+          "icon": "flood",
+          "severity": "medium",
+          "lat": -22.5,
+          "lng": 120,
+          "date": "today",
+          "area": "Test",
+          "source": "https://example.org/?a=1&b=2",
+          "provider": "GDACS",
+          "levelText": "Orange",
+          "impact": "12",
+          "population": "1200"
+        },
+        {
+          "id": "gdacs-DR-42-2",
+          "title": "Alert & <test>",
+          "category": "gdacs",
+          "type": "Drought",
+          "icon": "drought",
+          "severity": "low",
+          "lat": -22.5,
+          "lng": 120,
+          "date": "today",
+          "area": "Test",
+          "source": "https://example.org/?a=1&b=2",
+          "provider": "GDACS",
+          "levelText": "Green",
+          "impact": "12",
+          "population": "1200"
+        }
+      ],
+      "total": 3,
+      "timestamp": "2027-01-15T08:18:09.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [
+        {
+          "id": "gdacs-TC-42-2",
+          "title": "Alert & <test>",
+          "category": "gdacs",
+          "type": "Tropical Cyclone",
+          "icon": "cyclone",
+          "severity": "high",
+          "lat": -22.5,
+          "lng": 120,
+          "date": "today",
+          "area": "Test",
+          "source": "https://example.org/?a=1&b=2",
+          "provider": "GDACS",
+          "levelText": "RED",
+          "impact": "12",
+          "population": "1200"
+        },
+        {
+          "id": "gdacs-FL-42-2",
+          "title": "Alert & <test>",
+          "category": "gdacs",
+          "type": "Flood",
+          "icon": "flood",
+          "severity": "medium",
+          "lat": -22.5,
+          "lng": 120,
+          "date": "today",
+          "area": "Test",
+          "source": "https://example.org/?a=1&b=2",
+          "provider": "GDACS",
+          "levelText": "Orange",
+          "impact": "12",
+          "population": "1200"
+        },
+        {
+          "id": "gdacs-DR-42-2",
+          "title": "Alert & <test>",
+          "category": "gdacs",
+          "type": "Drought",
+          "icon": "drought",
+          "severity": "low",
+          "lat": -22.5,
+          "lng": 120,
+          "date": "today",
+          "area": "Test",
+          "source": "https://example.org/?a=1&b=2",
+          "provider": "GDACS",
+          "levelText": "Green",
+          "impact": "12",
+          "population": "1200"
+        }
+      ],
+      "total": 3,
+      "timestamp": "2027-01-15T08:21:10.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [
+        {
+          "id": "eonet-1",
+          "title": "Sample",
+          "category": "seaIce",
+          "type": "Iceberg / Sea Ice",
+          "icon": "ice",
+          "severity": "medium",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "nws-Point",
+          "title": "Headline",
+          "category": "weatherAlerts",
+          "type": "Storm",
+          "icon": "weather",
+          "severity": "high",
+          "lat": 6,
+          "lng": 5,
+          "date": "start",
+          "expires": "end",
+          "area": "Region",
+          "source": "https://example.org/alert",
+          "provider": "NOAA/NWS",
+          "levelText": "Severe",
+          "urgency": "Future",
+          "certainty": "Possible",
+          "issuer": "Station"
+        },
+        {
+          "id": "gdacs-FL-42-2",
+          "title": "Alert & <test>",
+          "category": "gdacs",
+          "type": "Flood",
+          "icon": "flood",
+          "severity": "medium",
+          "lat": -22.5,
+          "lng": 120,
+          "date": "today",
+          "area": "Test",
+          "source": "https://example.org/?a=1&b=2",
+          "provider": "GDACS",
+          "levelText": "Orange",
+          "impact": "12",
+          "population": "1200"
+        }
+      ],
+      "total": 3,
+      "timestamp": "2027-01-15T08:24:11.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [
+        {
+          "id": "eonet-1",
+          "title": "Sample",
+          "category": "seaIce",
+          "type": "Iceberg / Sea Ice",
+          "icon": "ice",
+          "severity": "medium",
+          "lat": 4,
+          "lng": 3,
+          "date": "today",
+          "source": "https://example.org/source",
+          "provider": "NASA EONET"
+        },
+        {
+          "id": "nws-Point",
+          "title": "Headline",
+          "category": "weatherAlerts",
+          "type": "Storm",
+          "icon": "weather",
+          "severity": "high",
+          "lat": 6,
+          "lng": 5,
+          "date": "start",
+          "expires": "end",
+          "area": "Region",
+          "source": "https://example.org/alert",
+          "provider": "NOAA/NWS",
+          "levelText": "Severe",
+          "urgency": "Future",
+          "certainty": "Possible",
+          "issuer": "Station"
+        },
+        {
+          "id": "gdacs-FL-42-2",
+          "title": "Alert & <test>",
+          "category": "gdacs",
+          "type": "Flood",
+          "icon": "flood",
+          "severity": "medium",
+          "lat": -22.5,
+          "lng": 120,
+          "date": "today",
+          "area": "Test",
+          "source": "https://example.org/?a=1&b=2",
+          "provider": "GDACS",
+          "levelText": "Orange",
+          "impact": "12",
+          "population": "1200"
+        }
+      ],
+      "total": 3,
+      "timestamp": "2027-01-15T08:27:12.000Z"
+    }
+  },
+  {
+    "status": 200,
+    "cache": "public, s-maxage=120, stale-while-revalidate=600",
+    "body": {
+      "events": [
+        {
+          "id": "nws-Point",
+          "title": "Headline",
+          "category": "weatherAlerts",
+          "type": "Storm",
+          "icon": "weather",
+          "severity": "low",
+          "lat": 6,
+          "lng": 5,
+          "date": "start",
+          "expires": "end",
+          "area": "Region",
+          "source": "https://example.org/alert",
+          "provider": "NOAA/NWS",
+          "levelText": "Unknown",
+          "urgency": "Future",
+          "certainty": "Possible",
+          "issuer": "Station"
+        }
+      ],
+      "total": 1,
+      "timestamp": "2027-01-15T08:28:13.000Z"
+    }
+  }
+]

@@ -64,13 +64,20 @@ pub struct Dashboard {
     stats: Snapshot,
 }
 impl Dashboard {
-    pub fn route(&self, path: &str, q: &Query, at: u64, cameras: Option<u64>) -> Option<Output> {
+    pub fn route(
+        &self,
+        path: &str,
+        q: &Query,
+        at: u64,
+        cameras: Option<u64>,
+        weather: Option<u64>,
+    ) -> Option<Output> {
         let body=match path{
             "/api/live-news"=>json!({"feeds":&*CHANNELS,"total":CHANNELS.len(),
                 "categories":["mainstream","government","finance","conflict","state"],"timestamp":timestamp(at)}).to_string(),
             "/api/maritime"=>self.maritime.get(at,5_000,||maritime(at)),
             "/api/stats"=>self.stats.get(at,30_000,||json!({
-                "stats":{"flights":0,"sats":0,"cctv":cameras.unwrap_or(0),"weather":0,"nuclear":0,"incidents":0},
+                "stats":{"flights":0,"sats":0,"cctv":cameras.unwrap_or(0),"weather":weather.unwrap_or(0),"nuclear":0,"incidents":0},
                 "timestamp":timestamp(at)
             })),
             "/api/cloudflare-radar" if q.get("probe").is_some_and(|p|p=="1")=>json!({"configured":false,"source":"Cloudflare Radar"}).to_string(),
@@ -97,7 +104,7 @@ mod tests {
     fn directories_are_keyless() {
         let d = Dashboard::default();
         let read = |path: &str| -> V {
-            serde_json::from_str(&d.route(path, &Query::new(), 0, None).unwrap().2).unwrap()
+            serde_json::from_str(&d.route(path, &Query::new(), 0, None, None).unwrap().2).unwrap()
         };
         assert_eq!(read("/api/live-news")["total"], 15);
         let m = read("/api/maritime");
@@ -105,6 +112,9 @@ mod tests {
         assert_eq!(m["total_chokepoints"], 10);
         assert_eq!(m["ships"], json!([]));
         assert_eq!(read("/api/stats")["stats"]["cctv"], 0);
-        assert!(d.route("/api/unknown", &Query::new(), 0, None).is_none());
+        assert!(
+            d.route("/api/unknown", &Query::new(), 0, None, None)
+                .is_none()
+        );
     }
 }

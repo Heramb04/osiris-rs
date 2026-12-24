@@ -190,6 +190,11 @@ impl App {
             self.catalog
                 .as_ref()
                 .and_then(|c| c.observation["count"].as_u64()),
+            if path == "/api/stats" {
+                self.feeds.count("weather")
+            } else {
+                None
+            },
         ) {
             return reply;
         }
@@ -246,7 +251,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "--catalog" => file = Some(args.next().ok_or("missing catalogue")?),
             "-h" | "--help" => {
                 println!(
-                    "osiris-local [--ui BUILD [--online-ui]] [--port PORT] [--catalog FILE] [--live] [--pictures]\nOffline by default. --ui serves the original production interface. --online-ui allows its HTTPS map, media and data requests. --live contacts USGS, NOAA, RainViewer and IODA. --pictures enables camera publishers on request."
+                    "osiris-local [--ui BUILD [--online-ui]] [--port PORT] [--catalog FILE] [--live] [--pictures]\nOffline by default. --ui serves the original production interface. --online-ui allows its HTTPS map, media and data requests. --live contacts USGS, NOAA, RainViewer, IODA, NASA and GDACS. --pictures enables camera publishers on request."
                 );
                 return Ok(());
             }
