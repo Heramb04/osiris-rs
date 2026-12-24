@@ -1,0 +1,276 @@
+[
+  null,
+  null,
+  null,
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  {
+    "kind": "jpg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 15000
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "hls",
+    "url": "https://public.invalid/test",
+    "video": true,
+    "refresh": 0
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "hls",
+    "url": "https://public.invalid/test",
+    "video": true,
+    "refresh": 0
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "hls",
+    "url": "https://public.invalid/test",
+    "video": true,
+    "refresh": 0
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "hls",
+    "url": "https://public.invalid/test",
+    "video": true,
+    "refresh": 0
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "mjpeg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 0
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "mjpeg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 0
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "mjpeg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 0
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "mjpeg",
+    "url": "https://public.invalid/test",
+    "video": false,
+    "refresh": 0
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "mp4",
+    "url": "https://public.invalid/test",
+    "video": true,
+    "refresh": 60000
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "mp4",
+    "url": "https://public.invalid/test",
+    "video": true,
+    "refresh": 60000
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "mp4",
+    "url": "https://public.invalid/test",
+    "video": true,
+    "refresh": 60000
+  },
+  null,
+  null,
+  null,
+  {
+    "kind": "mp4",
+    "url": "https://public.invalid/test",
+    "video": true,
+    "refresh": 60000
+  },
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+]

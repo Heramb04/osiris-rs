@@ -5,6 +5,8 @@ mod canvas;
 mod directory;
 #[path = "desktop/geo.rs"]
 mod geo;
+#[path = "desktop/playback.rs"]
+mod playback;
 use canvas::*;
 use directory::Marker;
 use geo::{MAP_WIDTH, MID_X, MID_Y, Polygons, View};
@@ -23,6 +25,10 @@ const CITIES: [&str; 6] = [
     "São Paulo",
 ];
 struct Model {
+    allow_video: bool,
+    player: Option<playback::Player>,
+    stream: Option<String>,
+    problem: Option<&'static str>,
     earth: Polygons,
     detail: Option<Polygons>,
     places: Places,
@@ -62,6 +68,10 @@ fn row(p: &Place) -> (String, String, f64, f64, f64) {
 impl Model {
     fn new(cameras: Vec<Marker>) -> Self {
         let mut model = Self {
+            allow_video: false,
+            player: None,
+            stream: None,
+            problem: None,
             earth: Polygons::read(include_str!("../../assets/earth.json")),
             detail: None,
             places: Places::load(),
@@ -102,6 +112,7 @@ impl Model {
         };
     }
     fn select(&mut self, i: usize) {
+        self.close_camera();
         if let Some((s, label, lat, lng, z)) = self.matches.get(i) {
             self.view = View {
                 lat: *lat,
@@ -130,7 +141,30 @@ impl Model {
             self.select(0)
         }
     }
+    fn close_camera(&mut self) {
+        self.player = None;
+        self.stream = None;
+        self.problem = None;
+    }
+    fn video_toggle(&mut self) {
+        if self.player.take().is_some() {
+            return;
+        }
+        self.problem = None;
+        if !self.allow_video {
+            self.problem = Some("Enable --video to play public HLS feeds");
+            return;
+        }
+        let Some(url) = self.stream.clone() else {
+            return;
+        };
+        match playback::Player::start(url) {
+            Ok(player) => self.player = Some(player),
+            Err(e) => self.problem = Some(e),
+        }
+    }
     fn home(&mut self) {
+        self.close_camera();
         self.view = View::default();
         self.selected.clear();
         self.focus = None;
@@ -171,6 +205,11 @@ impl Model {
             }
             return;
         }
+        if self.stream.is_some() && (18.0..523.0).contains(&x) && (650.0..708.0).contains(&y) {
+            self.video_toggle();
+            return;
+        }
+        self.close_camera();
         if let Some((_, _, id)) = self
             .markers
             .iter()
@@ -179,6 +218,10 @@ impl Model {
         {
             let m = &self.cameras[*id];
             self.selected = format!("{} · {}", m.name, m.format.to_uppercase());
+            self.stream = m.stream.clone();
+            if self.stream.is_none() {
+                self.problem = Some("Location only · no supported stream")
+            }
             self.focus = Some((m.lat, m.lng));
         } else {
             let (lat, lng) = self.view.reverse(x, y);
@@ -285,6 +328,28 @@ impl Model {
             c.text(35, 674, 15, TEXT, &self.selected, 474);
             c.text(35, 696, 13, PALE, &format!("{lat:.5}°     {lng:.5}°"), 460);
         }
+        if let Some(p) = &self.player {
+            p.draw(c)
+        }
+        if self.stream.is_some() {
+            c.rect(336., 678., 184., 27., LINE);
+            c.text(
+                347,
+                697,
+                13,
+                GOLD,
+                if self.player.is_some() {
+                    "STOP VIDEO"
+                } else {
+                    "PLAY HLS  ·  CPU"
+                },
+                166,
+            );
+        }
+        if let Some(error) = self.problem {
+            c.rect(18., 612., 505., 34., BG);
+            c.text(34, 635, 13, GOLD, error, 450);
+        }
         for (i, label) in ["+", "−", ""].iter().enumerate() {
             let y = 111 + i as i32 * 41;
             c.rect(20., y as f32, 42., 40., PANEL);
@@ -312,7 +377,20 @@ impl Model {
         c.text(68, 41, 24, GOLD, "O S I R I S", 205);
         c.text(240, 39, 13, PALE, "ATLAS   /   LOCAL MAP", 260);
         c.circle(932., 32., 4., GREEN);
-        c.text(946, 38, 13, GREEN, "OFFLINE", 89);
+        c.text(
+            946,
+            38,
+            13,
+            GREEN,
+            if self.player.is_some() {
+                "VIDEO"
+            } else if self.allow_video {
+                "READY"
+            } else {
+                "OFFLINE"
+            },
+            89,
+        );
         c.text(1044, 38, 13, PALE, "CPU  ·  2D", 140);
         c.rect(MAP_WIDTH, 65., 314., 659., PANEL);
         c.rect(MAP_WIDTH, 65., 1., 659., LINE);
@@ -447,6 +525,16 @@ fn interactive(mut model: Model, mut canvas: Canvas, smoke: bool) -> Result<(), 
 
     let mut frames = 0;
     while window.is_open() {
+        if let Some(p) = &mut model.player {
+            match p.poll() {
+                Ok(changed) => dirty |= changed,
+                Err(e) => {
+                    model.player = None;
+                    model.problem = Some(e);
+                    dirty = true
+                }
+            }
+        }
         if dirty {
             model.render(&mut canvas);
             for (dst, p) in pixels.iter_mut().zip(canvas.pixels.data().chunks_exact(4)) {
@@ -474,6 +562,7 @@ fn interactive(mut model: Model, mut canvas: Canvas, smoke: bool) -> Result<(), 
         }
         for key in window.get_keys_pressed(KeyRepeat::Yes) {
             match key {
+                Key::Escape if model.player.is_some() => model.close_camera(),
                 Key::Escape if model.query.is_empty() => return Ok(()),
                 Key::Escape => {
                     model.query.clear();
@@ -533,9 +622,13 @@ fn interactive(mut model: Model, mut canvas: Canvas, smoke: bool) -> Result<(), 
 fn main() -> Result<(), Box<dyn Error>> {
     let mut args = std::env::args().skip(1);
     let mut smoke = false;
+    let mut video = false;
+    let mut probe = None;
     let (mut path, mut file, mut font, mut query) = (None, None, None, None);
     while let Some(flag) = args.next() {
         match flag.as_str() {
+            "--video" => video = true,
+            "--check-camera" => probe = Some(args.next().ok_or("missing camera name")?),
             "--window-test" => smoke = true,
             "--render" => path = Some(args.next().ok_or("missing PNG path")?),
             "--catalog" => file = Some(args.next().ok_or("missing catalogue")?),
@@ -543,7 +636,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             "--search" => query = Some(args.next().ok_or("missing query")?),
             "--help" | "-h" => {
                 println!(
-                    "osiris-desktop [--catalog FILE] [--font FONT.ttf] [--search PLACE] [--render NEW.png] [--window-test]"
+                    "osiris-desktop [--catalog FILE] [--font FONT.ttf] [--search PLACE] [--render NEW.png] [--window-test] [--video] [--check-camera NAME]"
                 );
                 return Ok(());
             }
@@ -555,7 +648,25 @@ fn main() -> Result<(), Box<dyn Error>> {
         .map(directory::read)
         .transpose()?
         .unwrap_or_default();
+    if let Some(name) = probe {
+        if !video || name.trim().is_empty() {
+            return Err("Specify --video and an exact camera name".into());
+        }
+        let mut matches = cameras
+            .iter()
+            .filter(|m| m.name.eq_ignore_ascii_case(name.trim()))
+            .filter_map(|m| m.stream.as_ref());
+        let url = matches
+            .next()
+            .ok_or("Camera not found or unavailable for playback")?;
+        if matches.next().is_some() {
+            return Err("Multiple cameras have this name".into());
+        }
+        playback::check(playback::Player::start(url.clone())?)?;
+        return Ok(());
+    }
     let mut model = Model::new(cameras);
+    model.allow_video = video;
     if let Some(q) = query {
         model.query = q;
         model.search();

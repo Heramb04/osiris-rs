@@ -23,6 +23,13 @@ jobs:
         run: cargo fetch --locked
         env:
           CARGO_NET_OFFLINE: "false"
+      - name: Set up the CPU video decoder on the hosted runner
+        run: |
+          if [ ! -x /usr/bin/ffmpeg ]; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y ffmpeg
+          fi
+          /usr/bin/ffmpeg -version
       - name: Formatting
         run: cargo fmt --all -- --check
       - name: Lint
@@ -87,3 +94,8 @@ jobs:
           target/release/osiris-desktop --search 'zoom into Tokyo' --render target/tokyo.png | grep '35.690 139.692'
           test -s target/tokyo.png
           timeout 30s xvfb-run -a target/release/osiris-desktop --window-test
+      - name: Verify media rules and moving frames on a generated test pattern
+        run: |
+          cargo build --locked --release --example media
+          python3 bench/media.py audit
+          OSIRIS_REQUIRE_DECODER=1 cargo test --locked --features desktop --bin osiris-desktop decoder_advances_and_is_reaped
