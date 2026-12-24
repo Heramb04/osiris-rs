@@ -11,6 +11,8 @@ Keep entries in merge order. Preserve raw measurements under `bench/results`. Re
 | 2026-12-23 | [Linux process containment, issue #9](https://github.com/Heramb04/osiris-rs/issues/9) | Two parser tests and [three successful local service probes](../bench/results/002/README.md). All children were reaped | Limits checked by reading cgroup configuration. No stress testing or desktop integration |
 | 2026-12-23 | [Feed status, issue #11](https://github.com/Heramb04/osiris-rs/issues/11) | 37 tests overall and [58 matched feed responses](../bench/results/003/README.md) across all 17 types | Typed observations only. No remote provider timing or desktop integration |
 | 2026-12-23 | [Health service, issue #13](https://github.com/Heramb04/osiris-rs/issues/13) | 40 Rust tests, seven adapter and routing tests and 13 matching lifecycle snapshots. [Initial timings](../bench/results/004/README.md) and [batched timings](../bench/results/005/README.md) | [Standalone evidence](../bench/results/006/README.md) confirms fallback. Refresh overhead remains |
+| 2026-12-23 | [Camera tracking](../bench/results/007/README.md), [map selection](../bench/results/008/README.md) and [wall coordination](../bench/results/009/README.md) | Offline comparisons, Rust and WebAssembly adapters | Browser rendering, model accuracy and decode costs remain open |
+| 2026-12-24 | [Rust console, issue #21](https://github.com/Heramb04/osiris-rs/issues/21) | [30 matched replies](../bench/results/010/README.md), 286 region selections and loopback tests | Snapshot only for camera data. Partial route coverage. Remote uptime and sustained use remain untested |
 
 ## Next acceptance gates
 

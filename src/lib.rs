@@ -318,4 +318,5 @@ pub mod wall;
 #[cfg(target_os = "linux")]
 pub mod guard;
 pub mod health;
+pub mod providers;
 pub mod service;

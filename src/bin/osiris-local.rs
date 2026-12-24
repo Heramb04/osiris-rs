@@ -1,0 +1,213 @@
+//! Standalone, loopback-only Rust runtime. Network providers are opt-in.
+#[path = "local/catalog.rs"]
+mod catalog;
+#[path = "local/feeds.rs"]
+mod feeds;
+#[path = "local/regions.rs"]
+mod regions;
+use catalog::{Catalog, Query};
+use feeds::Feeds;
+use osiris_supervisor::providers::{health, timestamp};
+use serde_json::{Value as V, json};
+use std::{
+    fmt::Write as _,
+    io::Write as _,
+    time::{Instant, SystemTime, UNIX_EPOCH},
+};
+use tiny_http::{Header, Method, Request, Response, Server};
+fn now() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_millis() as u64
+}
+fn escape(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&#39;")
+}
+struct App {
+    feeds: Feeds,
+    catalog: Option<Catalog>,
+    start: Instant,
+    port: u16,
+}
+fn string(v: &V) -> &str {
+    v.as_str().unwrap_or("")
+}
+const JSON: &str = "application/json; charset=utf-8";
+const HTML: &str = "text/html; charset=utf-8";
+type Output = (u16, &'static str, String);
+fn error(code: u16, text: &str) -> Output {
+    (code, JSON, json!({"error":text}).to_string())
+}
+fn send(v: V) -> Output {
+    (
+        v["status"].as_u64().unwrap_or(500) as u16,
+        JSON,
+        v["body"].to_string(),
+    )
+}
+impl App {
+    fn page(&self, q: &Query) -> String {
+        let report = self.feeds.report();
+        let mut out = include_str!("local/page.html").to_owned();
+        let _ = write!(
+            out,
+            "<strong>{}</strong> · {} UTC · <a href='/'>Refresh</a></header>",
+            if self.feeds.live {
+                "Public feeds enabled"
+            } else {
+                "Offline"
+            },
+            timestamp(now()).replace('T', " ").trim_end_matches('Z')
+        );
+        out.push_str("<main><h2>Feed health</h2><table><thead><tr><th>Source</th><th>Status</th><th>Details</th><th>Last success (UTC)</th></tr></thead><tbody>");
+        for (i, row) in report["checks"].as_array().unwrap().iter().enumerate() {
+            let id = osiris_supervisor::service::FEEDS[i].0;
+            let name = escape(string(&row["name"]));
+            let label = if feeds::ACTIVE.contains(&id) && self.feeds.live {
+                format!("<a href='/api/{id}'>{name}</a>")
+            } else {
+                name
+            };
+            let state = escape(string(&row["state"]));
+            let good = row["good"]
+                .as_u64()
+                .map(timestamp)
+                .unwrap_or_else(|| "—".into());
+            let _ = write!(
+                out,
+                "<tr><td>{label}</td><td class='{state}'>{state}</td><td>{}</td><td>{good}</td></tr>",
+                escape(string(&row["detail"]))
+            );
+        }
+        out.push_str("</tbody></table>");
+        for item in report["hosts"].as_array().unwrap() {
+            let _ = write!(
+                out,
+                "<p class='down'>{} · {} · {}</p>",
+                escape(string(&item["name"])),
+                escape(string(&item["part"])),
+                escape(string(&item["detail"]))
+            );
+        }
+        out.push_str("<h2 id='cameras'>Camera directory</h2>");
+        if let Some(c) = &self.catalog {
+            c.browse(q, &mut out)
+        } else {
+            out.push_str(
+                "<p>Select a saved catalogue with <code>--catalog FILE</code> at launch.</p>",
+            )
+        }
+        out.push_str("</main></body></html>");
+        out
+    }
+    fn route(&self, req: &Request) -> Output {
+        let mut hosts = req.headers().iter().filter(|h| h.field.equiv("Host"));
+        let Some(h) = hosts.next() else {
+            return error(403, "Missing host");
+        };
+        let host = h.value.as_str();
+        if hosts.next().is_some()
+            || !(host == format!("127.0.0.1:{}", self.port)
+                || host == format!("localhost:{}", self.port))
+        {
+            return error(403, "Local requests only");
+        }
+        for h in req.headers() {
+            if (h.field.equiv("Origin") && h.value.as_str() != format!("http://{host}"))
+                || (h.field.equiv("Sec-Fetch-Site")
+                    && !matches!(h.value.as_str(), "none" | "same-origin"))
+            {
+                return error(403, "Cross-origin request refused");
+            }
+        }
+        if !matches!(req.method(), Method::Get | Method::Head) {
+            return error(405, "Read only");
+        }
+        if req.url().len() > 4096 {
+            return error(414, "Query too long");
+        }
+        let (path, params) = req.url().split_once('?').unwrap_or((req.url(), ""));
+        let mut q = Query::new();
+        for (key, val) in form_urlencoded::parse(params.as_bytes()) {
+            q.entry(key.into_owned())
+                .or_insert_with(|| val.into_owned());
+        }
+        match path {
+            "/" => (200, HTML, self.page(&q)),
+            "/api/health" => send(health(now(), self.start.elapsed().as_secs())),
+            "/api/health/feeds" => (200, JSON, self.feeds.report().to_string()),
+            "/api/cctv" => match &self.catalog {
+                None => error(503, "No saved catalogue selected"),
+                Some(c) => {
+                    let (code, body) = c.api(&q);
+                    (code, JSON, body)
+                }
+            },
+            _ => match path.strip_prefix("/api/") {
+                Some(id) if feeds::ACTIVE.contains(&id) => send(self.feeds.reply(id)),
+                _ => error(404, "Unknown route"),
+            },
+        }
+    }
+}
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let start = Instant::now();
+    let mut port = 4317u16;
+    let mut live = false;
+    let mut file = None;
+    let mut args = std::env::args().skip(1);
+    while let Some(key) = args.next() {
+        match key.as_str() {
+            "--port" => port = args.next().ok_or("missing port")?.parse()?,
+            "--live" => live = true,
+            "--catalog" => file = Some(args.next().ok_or("missing catalogue")?),
+            "-h" | "--help" => {
+                println!(
+                    "osiris-local [--port PORT] [--catalog FILE] [--live]\nOffline by default. --live contacts USGS, NOAA, RainViewer and IODA."
+                );
+                return Ok(());
+            }
+            _ => return Err("unknown flag, see --help".into()),
+        }
+    }
+    let catalog = file.as_deref().map(Catalog::load).transpose()?;
+    let server = Server::http(("127.0.0.1", port)).map_err(|e| e.to_string())?;
+    let port = server
+        .server_addr()
+        .to_ip()
+        .ok_or("missing local address")?
+        .port();
+    let feeds = Feeds::new(live, catalog.as_ref().map(|c| &c.observation));
+    let app = App {
+        feeds,
+        catalog,
+        start,
+        port,
+    };
+    println!("LISTEN http://127.0.0.1:{port}");
+    std::io::stdout().flush()?;
+    for req in server.incoming_requests() {
+        let (code, kind, body) = app.route(&req);
+        let mut reply = Response::from_data(body.into_bytes()).with_status_code(code);
+        for (key, value) in [
+            ("Content-Type", kind),
+            ("Cache-Control", "no-store"),
+            ("X-Content-Type-Options", "nosniff"),
+            ("Cross-Origin-Resource-Policy", "same-origin"),
+            ("Referrer-Policy", "no-referrer"),
+            (
+                "Content-Security-Policy",
+                "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+            ),
+        ] {
+            reply.add_header(Header::from_bytes(key, value).expect("static HTTP header"));
+        }
+        let _ = req.respond(reply);
+    }
+    Ok(())
+}

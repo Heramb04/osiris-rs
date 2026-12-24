@@ -8,7 +8,7 @@ const POLL: u64 = 300_000;
 const MANUAL: u64 = 60_000;
 const OVERDUE: u64 = POLL + 120_000;
 const HOST_TTL: u64 = 600_000;
-const FEEDS: [(&str, &str); 17] = [
+pub const FEEDS: [(&str, &str); 17] = [
     ("intel", "Entity service"),
     ("news", "News"),
     ("weather", "Weather alerts"),
@@ -34,6 +34,8 @@ fn check_for(feed: Feed, v: &Value) -> Check {
             "no-ais" if feed == Feed::Maritime => {
                 Check::new(State::Off, "Needs an AIS key · ports remain available")
             }
+            "incomplete-noaa" => Check::new(State::Partial, "Some NOAA products unavailable"),
+            "off" => Check::new(State::Off, "Disabled in this runtime"),
             "timeout" => Check::new(State::Down, "Request timed out"),
             "json" => Check::new(State::Down, "Invalid JSON"),
             "http" => Check::new(
@@ -115,6 +117,21 @@ impl Monitor {
             })
             .collect()
     }
+    /// Read status without scheduling a sweep or taking ownership of its plan.
+    pub fn snapshot(&self, now: u64, hosts: &[Value]) -> Value {
+        let failures: Vec<_> = hosts
+            .iter()
+            .rev()
+            .filter(|h| {
+                matches!(h["state"].as_str(), Some("down" | "partial" | "stale"))
+                    && h["at"]
+                        .as_u64()
+                        .is_some_and(|at| now.saturating_sub(at) < HOST_TTL)
+            })
+            .collect();
+        json!({"checks":self.reports(now),"hosts":failures,"running":self.running,
+                    "next":self.next,"manualAt":self.last.saturating_add(MANUAL),"network":self.retry>0,"at":now})
+    }
     /// Wire messages are local, ordered, bounded and contain no credentials or response bodies.
     pub fn handle(&mut self, msg: &Value) -> Result<Value, &'static str> {
         let now = msg["now"].as_u64().ok_or("bad clock")?;
@@ -160,18 +177,7 @@ impl Monitor {
                 if start {
                     self.begin(now)
                 }
-                let failures: Vec<_> = hosts
-                    .iter()
-                    .rev()
-                    .filter(|h| {
-                        matches!(h["state"].as_str(), Some("down" | "partial" | "stale"))
-                            && h["at"]
-                                .as_u64()
-                                .is_some_and(|at| now.saturating_sub(at) < HOST_TTL)
-                    })
-                    .collect();
-                let report = json!({"checks":self.reports(now),"hosts":failures,"running":self.running,
-                    "next":self.next,"manualAt":self.last.saturating_add(MANUAL),"network":self.retry>0,"at":now});
+                let report = self.snapshot(now, hosts);
                 let plan = start.then(|| FEEDS.map(|(id, _)| id));
                 Ok(json!({"report":report,"plan":plan,"generation":self.generation}))
             }
