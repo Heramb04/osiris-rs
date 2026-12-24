@@ -324,3 +324,5 @@ pub mod service;
 pub mod pictures;
 
 pub mod places;
+
+pub mod media;
