@@ -23,6 +23,13 @@ jobs:
         run: cargo fetch --locked
         env:
           CARGO_NET_OFFLINE: "false"
+      - name: Set up the CPU video decoder on the hosted runner
+        run: |
+          if [ ! -x /usr/bin/ffmpeg ]; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y ffmpeg
+          fi
+          /usr/bin/ffmpeg -version
       - name: Formatting
         run: cargo fmt --all -- --check
       - name: Lint
