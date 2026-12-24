@@ -4,13 +4,21 @@
 
 An independent Rust migration of [Osiris](https://github.com/simplifaisoul/osiris), starting with local resource supervision. The aim is to keep the map useful when video, feeds or model workers have to stop.
 
-**Early development.** This repository does not ship a working dashboard yet. Keep an existing installation separate. No hardware protection is installed by checking out this project.
+**Early development.** The standalone Rust console covers a subset of the dashboard. The full desktop migration is in progress. Keep an existing installation separate. No hardware protection is installed by checking out this project.
 
 The [camera wall prototype](docs/camera-wall.md) preserves manual and assistant admission, spotlight layout and live summary behavior. [Record 009](bench/results/009/README.md) covers synthetic wall operations.
 
-## Try the first component
+## Run locally
 
-With stable Rust installed, replay a simulated overheat, cooldown and sensor loss. No GPU, API key or model download is needed. Run `cargo fetch --locked` once to cache the JSON dependencies before the offline checks.
+Build the [Rust console](docs/local.md) and open the loopback address printed on startup. It starts offline and needs no Node runtime. A saved camera catalogue is optional. [Record 010](bench/results/010/README.md) compares five route handlers with their original implementation.
+
+```sh
+cargo run --locked --release --features native --bin osiris-local -- --port 0
+```
+
+## Replay the supervisor
+
+With stable Rust installed, replay a simulated overheat, cooldown and sensor loss. No GPU, API key or model download is needed. Run `cargo fetch --locked` once to cache dependencies before the offline checks.
 
 ```sh
 cargo run --locked --offline --quiet < fixtures/recovery.txt

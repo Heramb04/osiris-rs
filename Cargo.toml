@@ -13,4 +13,16 @@ publish = false
 unsafe_code = "forbid"
 
 [dependencies]
-serde_json = "1"
+serde_json = { version = "1", features = ["raw_value"] }
+time = { version = "0.3", features = ["formatting"] }
+tiny_http = { version = "0.12", optional = true }
+ureq = { version = "3", optional = true, default-features = false, features = ["rustls", "gzip"] }
+form_urlencoded = { version = "1", optional = true }
+
+[features]
+native = ["dep:tiny_http", "dep:ureq", "dep:form_urlencoded"]
+
+[[bin]]
+name = "osiris-local"
+path = "src/bin/osiris-local.rs"
+required-features = ["native"]

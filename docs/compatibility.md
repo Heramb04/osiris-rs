@@ -4,10 +4,10 @@
 
 | Area | Routes | Evidence and outstanding work |
 | --- | ---: | --- |
-| Health | 2 | Process health stays in Next. Feed reports, synthetic failures and worker loss passed [standalone checks](../bench/results/006/README.md). Verify real source behavior separately. |
-| Data | 30 | Original handlers. Check schema, timestamps, degraded results and cache recovery per source. |
+| Health | 2 | The [Rust console](local.md) implements process health and feed checks. The compatibility adapter keeps process health in Next. Feed reports, synthetic failures and worker loss passed [standalone checks](../bench/results/006/README.md). Verify real source behavior separately. |
+| Data | 30 | Rust handlers for earthquakes, Kp, rain metadata and IODA. Check schema, timestamps, degraded results and cache recovery per source. |
 | Maps | 12 | Original handlers. Compare coordinates, projection, tiles, zoom limits and cancellation. |
-| Video | 14 | Original handlers. Test moving frames, snapshots, filters, wall playback, analysis overlays, failure and recovery with local media. |
+| Video | 14 | Rust can read and filter a saved camera catalogue. Live refresh and playback remain separate. Test moving frames, snapshots, filters, wall playback, analysis overlays, failure and recovery with local media. |
 | Assistant | 15 | Original handlers. Exercise model selection, typed actions, watch lifecycle, stop phrases and cancellation with offline doubles. |
 | Separate integrations | 28 | Inventory only. Leave optional services disabled and review their dependencies individually. |
 

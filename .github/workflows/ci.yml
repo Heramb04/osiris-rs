@@ -9,7 +9,7 @@ permissions:
 jobs:
   offline:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     env:
       CARGO_NET_OFFLINE: "true"
       CARGO_BUILD_JOBS: "1"
@@ -26,9 +26,9 @@ jobs:
       - name: Formatting
         run: cargo fmt --all -- --check
       - name: Lint
-        run: cargo clippy --locked --all-targets -- -D warnings
+        run: cargo clippy --locked --all-features --all-targets -- -D warnings
       - name: Test with synthetic inputs
-        run: cargo test --locked --all-targets -- --test-threads=1
+        run: cargo test --locked --all-features --all-targets -- --test-threads=1
       - name: Replay shutdown and recovery
         run: cargo run --locked --quiet < fixtures/recovery.txt
       - name: Build camera wall for the browser
@@ -70,3 +70,9 @@ jobs:
           cmp bench/results/004/responses.json bench/results/005/responses.json
           node --test --test-isolation=none --test-timeout=10000 compat/*.test.mjs
           python3 bench/verify_standalone.py
+      - name: Verify standalone service and camera catalogue over loopback
+        run: |
+          cargo build --locked --release --features native --bin osiris-local --example native
+          python3 bench/native.py audit bench/results/010
+          python3 bench/native.py audit bench/results/010/capped
+          python3 bench/native_http.py
