@@ -19,10 +19,21 @@ tiny_http = { version = "0.12", optional = true }
 ureq = { version = "3", optional = true, default-features = false, features = ["rustls", "gzip"] }
 form_urlencoded = { version = "1", optional = true }
 
+minifb = { version = "0.28", optional = true, default-features = false, features = ["x11"] }
+fontdue = { version = "0.9", optional = true }
+tiny-skia = { version = "0.11", optional = true }
+unicode-normalization = "0.1"
+
 [features]
+desktop = ["dep:minifb", "dep:fontdue", "dep:tiny-skia"]
 native = ["dep:tiny_http", "dep:ureq", "dep:form_urlencoded"]
 
 [[bin]]
 name = "osiris-local"
 path = "src/bin/osiris-local.rs"
 required-features = ["native"]
+
+[[bin]]
+name = "osiris-desktop"
+path = "src/bin/osiris-desktop.rs"
+required-features = ["desktop"]

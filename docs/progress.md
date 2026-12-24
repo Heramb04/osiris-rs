@@ -14,6 +14,7 @@ Keep entries in merge order. Preserve raw measurements under `bench/results`. Re
 | 2026-12-23 | [Camera tracking](../bench/results/007/README.md), [map selection](../bench/results/008/README.md) and [wall coordination](../bench/results/009/README.md) | Offline comparisons, Rust and WebAssembly adapters | Browser rendering, model accuracy and decode costs remain open |
 | 2026-12-24 | [Rust console, issue #21](https://github.com/Heramb04/osiris-rs/issues/21) | [30 matched replies](../bench/results/010/README.md), 286 region selections and loopback tests | Snapshot only for camera data. Partial route coverage. Remote uptime and sustained use remain untested |
 | 2026-12-24 | [Publisher image lookups, issue #23](https://github.com/Heramb04/osiris-rs/issues/23) | [43 matched picture responses](../bench/results/011/README.md) and one successful image signature check per publisher | No sustained availability claim or live video test |
+| 2026-12-24 | [Native software map, issue #25](https://github.com/Heramb04/osiris-rs/issues/25) | [47 place and coordinate checks](../bench/results/012/README.md), interactive controls and offscreen renders | 2D outline map and saved positions. Desktop streaming and full layers remain open |
 
 ## Next acceptance gates
 

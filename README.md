@@ -8,6 +8,14 @@ An independent Rust migration of [Osiris](https://github.com/simplifaisoul/osiri
 
 The [camera wall prototype](docs/camera-wall.md) preserves manual and assistant admission, spotlight layout and live summary behavior. [Record 009](bench/results/009/README.md) covers synthetic wall operations.
 
+## Native desktop map
+
+The [offline desktop](docs/desktop.md) draws a software-rendered world map with local search, camera locations and format filters. [Record 012](bench/results/012/README.md) covers place lookups and memory. Run on Linux with X11 or XWayland.
+
+```sh
+cargo run --locked --release --features desktop --bin osiris-desktop -- --search "zoom into Tokyo"
+```
+
 ## Run locally
 
 Build the [Rust console](docs/local.md) and open the loopback address printed on startup. It starts offline and needs no Node runtime. A saved camera catalogue is optional. [Record 010](bench/results/010/README.md) compares five route handlers with their original implementation.

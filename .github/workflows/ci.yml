@@ -80,3 +80,10 @@ jobs:
         run: |
           cargo build --locked --release --example pictures
           python3 bench/pictures.py audit
+      - name: Compare the offline place index and exercise a native X11 window
+        run: |
+          cargo build --locked --release --features desktop --bin osiris-desktop --example places
+          python3 bench/places.py audit
+          target/release/osiris-desktop --search 'zoom into Tokyo' --render target/tokyo.png | grep '35.690 139.692'
+          test -s target/tokyo.png
+          timeout 30s xvfb-run -a target/release/osiris-desktop --window-test
