@@ -56,3 +56,9 @@ The first five routes issue a 302 to a fixed publisher when a link is available.
 ## Weather refresh
 
 The live worker queries three fixed weather sources in order, sharing the five-minute feed sweep. The original handler uses a three-minute cache when polled more often. The Rust route keeps the last nonempty event set after a failed or empty update. The monitor distinguishes partial coverage, a failed cold start and reuse of an older response. A 200 from the data route alone does not establish freshness. Coordinates outside the geographic range are discarded. Input is bounded to 4 MiB per source, 10,000 rows per JSON source and 5,000 RSS items.
+
+## Public agency streams and snapshots
+
+With `--pictures`, the original dashboard can request stream locations for Mississippi, West Virginia and Seoul via `/api/cctv/stream`. The Texas and Budapest snapshot routes decode JPEGs from each publisher’s response. Hostnames and request forms are fixed. The client supplies camera identifiers only. The service never accepts an arbitrary URL. The browser needs `--online-ui` to follow a public media redirect.
+
+One worker handles these five sources with eight queue slots, a ten-second upstream timeout and a 12 MiB cache limit for response data. Successful stream locations expire after 30 minutes. The lookup cache retains Texas snapshots for 20 seconds and Budapest snapshots for one minute. A rejected ID, an unavailable response and a busy queue are distinct. Check `/api/cctv/sources` for the latest result by agency. A resolved URL means a link was found. It does not verify subsequent media delivery.

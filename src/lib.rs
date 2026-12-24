@@ -326,3 +326,6 @@ pub mod pictures;
 pub mod places;
 
 pub mod media;
+
+#[cfg(feature = "native")]
+pub mod camera_sources;

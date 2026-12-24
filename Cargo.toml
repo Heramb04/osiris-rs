@@ -13,6 +13,7 @@ publish = false
 unsafe_code = "forbid"
 
 [dependencies]
+base64 = { version = "0.23", optional = true }
 serde_json = { version = "1", features = ["raw_value"] }
 time = { version = "0.3", features = ["formatting","parsing"] }
 tiny_http = { version = "0.12", optional = true }
@@ -26,7 +27,7 @@ unicode-normalization = "0.1"
 
 [features]
 desktop = ["dep:ureq", "dep:minifb", "dep:fontdue", "dep:tiny-skia"]
-native = ["dep:tiny_http", "dep:ureq", "dep:form_urlencoded"]
+native = ["dep:base64", "dep:tiny_http", "dep:ureq", "dep:form_urlencoded"]
 
 [[bin]]
 name = "osiris-local"
@@ -37,3 +38,7 @@ required-features = ["native"]
 name = "osiris-desktop"
 path = "src/bin/osiris-desktop.rs"
 required-features = ["desktop"]
+
+[[example]]
+name = "sources"
+required-features = ["native"]
